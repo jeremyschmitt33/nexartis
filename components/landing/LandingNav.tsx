@@ -8,7 +8,6 @@
  *  - Palette dark (ink / ink-2 / electric / accent) au lieu de navy/orange clair.
  *  - 4 ancres internes (#fonctionnalites, #planning, #tarifs, #faq) au lieu de
  *    routes Next, parce que la landing est une mono-page scrollée.
- *  - Bouton "Revoir l'intro" qui rappelle l'overlay (window.__nexartisReplayIntro).
  *  - z-[100] pour rester sous l'intro overlay (z-200) mais au-dessus du contenu.
  *
  * Ce composant N'EST PAS injecté par <ConditionalLayout> : il est rendu
@@ -62,12 +61,6 @@ export default function LandingNav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleReplayIntro = () => {
-    // Si l'IntroOverlay n'est pas monté (déjà skippé/jamais affiché), on no-op.
-    // Optional chaining → safe même si la fonction n'a jamais été enregistrée.
-    window.__nexartisReplayIntro?.();
-  };
-
   // Drawer mobile — fermeture sur Escape + lock body scroll quand ouvert.
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -86,14 +79,6 @@ export default function LandingNav() {
   // Helper : fermer le drawer (utilisé par tous les liens internes du drawer
   // pour que le scroll vers l'ancre se fasse sans drawer ouvert).
   const closeMenu = () => setIsMenuOpen(false);
-
-  const handleMobileReplayIntro = () => {
-    closeMenu();
-    // Petit délai pour que le drawer ferme avant l'overlay intro.
-    window.setTimeout(() => {
-      window.__nexartisReplayIntro?.();
-    }, 220);
-  };
 
   return (
     <nav
@@ -148,27 +133,6 @@ export default function LandingNav() {
 
         {/* ---------------- Actions droite ---------------- */}
         <div className="ml-auto flex items-center gap-[10px]">
-          {/* "Revoir l'intro" — lg+ uniquement, ne s'affiche que pour les
-              visiteurs nouveaux/curieux. Inutile pour les users connectés ? On
-              le laisse quand même : la home reste accessible aux users connectés. */}
-          <button
-            type="button"
-            onClick={handleReplayIntro}
-            className="hidden lg:inline-flex items-center gap-[7px] text-ink-3 hover:text-ink text-[13px] font-semibold px-3 py-2 rounded-[10px] border border-white/[0.08] hover:border-white/[0.16] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/60"
-            aria-label="Revoir l'intro animée"
-          >
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            Revoir l&apos;intro
-          </button>
-
           {/* "Installer l'app" — visible lg+ uniquement quand le navigateur
               a émis beforeinstallprompt (Chrome/Edge). Le composant gère
               lui-même son affichage (null si déjà installé, refusé, ou non
@@ -313,24 +277,6 @@ export default function LandingNav() {
             <div onClick={closeMenu} className="flex justify-start">
               <InstallPrompt />
             </div>
-
-            {/* Revoir l'intro — secondaire */}
-            <button
-              type="button"
-              onClick={handleMobileReplayIntro}
-              className="flex items-center gap-2.5 text-ink-2 hover:text-ink font-semibold text-[15px] px-3 py-3 rounded-[12px] hover:bg-white/[0.04] transition-colors duration-200 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/60"
-            >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              Revoir l&apos;intro
-            </button>
 
             {/* Se connecter / Mon espace — secondaire */}
             <Link
