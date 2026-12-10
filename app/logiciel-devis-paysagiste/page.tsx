@@ -4,7 +4,7 @@ import MetierPageTemplate from "@/components/MetierPageTemplate";
 
 const PAGE_TITLE = "Logiciel devis paysagiste — Nexartis dès 15€/mois"
 const PAGE_DESCRIPTION =
-  "Logiciel devis paysagiste : devis, factures et contrats d'entretien en 2 minutes. TVA, mention décennale, Factur-X. Essai 14 jours sans CB."
+  "Logiciel devis paysagiste : devis, factures et contrats d'entretien en 2 minutes. TVA, mention décennale. Essai 14 jours sans CB, dès 15 €/mois."
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

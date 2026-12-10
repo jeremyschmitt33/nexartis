@@ -4,7 +4,7 @@ import MetierPageTemplate from "@/components/MetierPageTemplate";
 
 const PAGE_TITLE = "Logiciel devis couvreur — Nexartis dès 15€/mois"
 const PAGE_DESCRIPTION =
-  "Logiciel devis couvreur : devis et factures en 2 minutes, TVA 5,5 % isolation, mention décennale, Factur-X. Essai 14 jours sans CB, dès 15 €/mois."
+  "Logiciel devis couvreur : devis et factures en 2 minutes, TVA 5,5 % isolation, mention décennale. Essai 14 jours sans CB, dès 15 €/mois."
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

@@ -1,9 +1,9 @@
 import { socialMeta } from '@/lib/seo'
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Devis et factures artisan : signature, TVA auto, Factur-X"
+const PAGE_TITLE = "Devis et factures artisan : logiciel simple dès 15 € HT"
 const PAGE_DESCRIPTION =
-  "Devis et factures artisan en ligne : signature électronique, TVA automatique, acomptes et situations, format Factur-X. Essai 14 jours sans CB."
+  "Devis et factures artisan en ligne : TVA automatique, acomptes et factures de situation, envoi par email. Essai gratuit 14 jours sans carte bancaire."
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

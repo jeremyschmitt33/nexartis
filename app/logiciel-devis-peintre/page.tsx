@@ -4,7 +4,7 @@ import MetierPageTemplate from "@/components/MetierPageTemplate";
 
 const PAGE_TITLE = "Logiciel devis peintre — Nexartis dès 15€/mois"
 const PAGE_DESCRIPTION =
-  "Logiciel devis peintre : devis peinture au m² en 2 minutes, TVA 5,5/10/20 % automatique, mention décennale, Factur-X. Essai 14 jours sans CB."
+  "Logiciel devis peintre : devis peinture au m² en 2 minutes, TVA 5,5/10/20 % automatique, mention décennale. Essai 14 jours sans CB."
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
