@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { constantTimeEqual } from '@/lib/security/constant-time'
 import { createClient } from '@supabase/supabase-js'
 import { sendRappelEcheance, type EtapeRappel, type MotifEcheance } from '@/lib/email'
+import { emailDuCompte } from '@/lib/email-compte'
 import { accesOuvert, joursRestants, TRIAL_DAYS, type AbonnementEtat } from '@/lib/abonnement'
 
 /**
@@ -51,6 +52,7 @@ const MAX_EMAILS = 100
 
 type EntrepriseRow = {
   id: string
+  user_id: string | null
   nom: string | null
   email: string | null
   logo_url: string | null
@@ -110,7 +112,7 @@ export async function GET(req: NextRequest) {
   const { data, error } = await supabase
     .from('entreprises')
     .select(
-      'id, nom, email, logo_url, abonnement_type, trial_started_at, abonnement_expire_at, created_at, stripe_subscription_id, resiliation_prevue_le, rappel_echeance_cible, rappel_echeance_etape',
+      'id, user_id, nom, email, logo_url, abonnement_type, trial_started_at, abonnement_expire_at, created_at, stripe_subscription_id, resiliation_prevue_le, rappel_echeance_cible, rappel_echeance_etape',
     )
     .in('abonnement_type', ['trial', 'actif'])
     .is('stripe_subscription_id', null)
@@ -129,8 +131,6 @@ export async function GET(req: NextRequest) {
 
   for (const ent of lignes) {
     if (envoyes >= MAX_EMAILS) break
-    if (!ent.email) { ignores++; continue }
-
     const fin = dateFinAcces(ent)
     if (!fin) { ignores++; continue }
 
@@ -140,7 +140,11 @@ export async function GET(req: NextRequest) {
 
     // Quelle etape ce compte doit-il recevoir aujourd'hui ?
     let etape: EtapeRappel | null = null
-    if (!ouvert) etape = -1
+    // 10/12/2026 : le message « acces termine » ne part que si la fin date de
+    // moins de 7 jours. Sans cette borne, la correction de l'adresse (voir
+    // emailDuCompte) aurait envoye d'un coup ce message a des comptes
+    // expires depuis des mois.
+    if (!ouvert) etape = (Date.now() - fin.getTime() <= 7 * 86_400_000) ? -1 : null
     else if (restant !== null && restant <= 1) etape = 1
     else if (restant !== null && restant <= 7) etape = 7
 
@@ -153,10 +157,13 @@ export async function GET(req: NextRequest) {
 
     if (rang(etape) <= rang(etapeFaite)) { ignores++; continue }
 
+    const destinataire = await emailDuCompte(supabase, ent)
+    if (!destinataire) { ignores++; continue }
+
     const motif: MotifEcheance = (ent.abonnement_type ?? 'trial') === 'trial' ? 'trial' : 'offert'
 
     const ok = await sendRappelEcheance({
-      to: { email: ent.email, name: ent.nom || undefined },
+      to: { email: destinataire, name: ent.nom || undefined },
       entrepriseNom: ent.nom,
       logoUrl: ent.logo_url,
       motif,

@@ -9,6 +9,13 @@ import { createClient } from '@supabase/supabase-js'
 const BREVO_API_URL = 'https://api.brevo.com/v3/smtp/email'
 const SENDER = { name: 'Nexartis', email: 'no-reply@nexartis.fr' }
 const SITE_URL = 'https://nexartis.fr'
+/**
+ * Adresse de reponse des emails envoyes AU NOM DE NEXARTIS (bienvenue,
+ * activation, echeance, geste commercial...). Sans elle, un utilisateur qui
+ * clique sur « Repondre » ecrit a no-reply@nexartis.fr (corrige le 10/12/2026).
+ * Ne PAS l'utiliser pour les devis/factures envoyes au nom d'un artisan.
+ */
+const NEXARTIS_REPLY_TO = { email: 'contact.nexartis@gmail.com', name: 'Jérémy - Nexartis' }
 
 // -------------------------------------------------------------------
 // Desinscription des emails marketing (lien signe + opt-out par email)
@@ -74,9 +81,11 @@ interface SendEmailParams {
   html: string
   senderName?: string
   listUnsubscribeUrl?: string
+  /** Adresse qui recoit les reponses (champ replyTo de Brevo). */
+  replyTo?: { email: string; name?: string }
 }
 
-export async function sendEmail({ to, subject, html, senderName, listUnsubscribeUrl }: SendEmailParams) {
+export async function sendEmail({ to, subject, html, senderName, listUnsubscribeUrl, replyTo }: SendEmailParams) {
   const apiKey = process.env.BREVO_API_KEY
   if (!apiKey) throw new Error('BREVO_API_KEY is not configured')
 
@@ -92,6 +101,7 @@ export async function sendEmail({ to, subject, html, senderName, listUnsubscribe
       to: [{ email: to.email, name: to.name || to.email }],
       subject,
       htmlContent: html,
+      ...(replyTo ? { replyTo } : {}),
       ...(listUnsubscribeUrl
         ? {
             headers: {
@@ -331,6 +341,7 @@ export async function sendWelcomeEmail(user: { email: string; name: string }) {
       entrepriseNom: 'Nexartis',
       logoUrl: 'https://nexartis.fr/images/logo-nexartis.png',
     }),
+    replyTo: NEXARTIS_REPLY_TO,
   })
 }
 
@@ -407,6 +418,7 @@ export async function sendSubscriptionExtendedEmail(user: {
       ? 'Nexartis — Votre abonnement est désormais à vie'
       : 'Nexartis — Votre abonnement a été prolongé',
     html: layout(body, { entrepriseNom: 'Nexartis' }),
+    replyTo: NEXARTIS_REPLY_TO,
   })
 }
 
@@ -511,6 +523,7 @@ export async function sendGesteCommercialEmail(user: {
       unsubscribeUrl: unsubUrl,
     }),
     listUnsubscribeUrl: unsubUrl,
+    replyTo: NEXARTIS_REPLY_TO,
   })
 }
 
@@ -1155,12 +1168,12 @@ interface RappelEcheanceParams {
  */
 export async function sendRappelEcheance(params: RappelEcheanceParams): Promise<boolean> {
   try {
-    const entNom = params.entrepriseNom || ''
+    const entNom = nomAffichable(params.entrepriseNom)
     const finFmt = new Date(`${params.dateFin.slice(0, 10)}T00:00:00Z`).toLocaleDateString('fr-FR', {
       day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC',
     })
     const estOffert = params.motif === 'offert'
-    const nomAcces = estOffert ? 'votre acces offert' : 'votre essai gratuit'
+    const nomAcces = estOffert ? 'votre accès offert' : 'votre essai gratuit'
 
     // Ton progressif : informatif a J-7, direct le dernier jour, factuel apres.
     const urgent = params.etape !== 7
@@ -1173,17 +1186,17 @@ export async function sendRappelEcheance(params: RappelEcheanceParams): Promise<
     let intro: string
 
     if (params.etape === 7) {
-      titre = estOffert ? 'Votre acces offert se termine dans 7 jours' : 'Votre essai se termine dans 7 jours'
-      sujet = estOffert ? 'Votre acces Nexartis se termine dans 7 jours' : 'Votre essai Nexartis se termine dans 7 jours'
-      intro = `Petit point : ${nomAcces} a Nexartis se termine le <strong>${finFmt}</strong>. Vous avez encore une semaine pour en profiter pleinement.`
+      titre = estOffert ? 'Votre accès offert se termine dans 7 jours' : 'Votre essai se termine dans 7 jours'
+      sujet = estOffert ? 'Votre accès Nexartis se termine dans 7 jours' : 'Votre essai Nexartis se termine dans 7 jours'
+      intro = `Petit point : ${nomAcces} à Nexartis se termine le <strong>${finFmt}</strong>. Vous avez encore une semaine pour en profiter pleinement.`
     } else if (params.etape === 1) {
-      titre = estOffert ? "Dernier jour de votre acces offert" : "Dernier jour de votre essai gratuit"
-      sujet = estOffert ? 'Dernier jour de votre acces Nexartis' : 'Dernier jour de votre essai Nexartis'
-      intro = `${estOffert ? 'Votre acces offert' : 'Votre essai gratuit'} se termine <strong>demain (${finFmt})</strong>. Passe cette date, votre tableau de bord sera mis en pause.`
+      titre = estOffert ? "Dernier jour de votre accès offert" : "Dernier jour de votre essai gratuit"
+      sujet = estOffert ? 'Dernier jour de votre accès Nexartis' : 'Dernier jour de votre essai Nexartis'
+      intro = `${estOffert ? 'Votre accès offert' : 'Votre essai gratuit'} se termine <strong>demain (${finFmt})</strong>. Passé cette date, votre tableau de bord sera mis en pause.`
     } else {
-      titre = estOffert ? 'Votre acces offert est termine' : 'Votre essai gratuit est termine'
-      sujet = estOffert ? 'Votre acces Nexartis est termine' : 'Votre essai Nexartis est termine'
-      intro = `${estOffert ? 'Votre acces offert' : 'Votre essai gratuit'} s'est termine le <strong>${finFmt}</strong>. Votre tableau de bord est en pause, mais rien n'est perdu.`
+      titre = estOffert ? 'Votre accès offert est terminé' : 'Votre essai gratuit est terminé'
+      sujet = estOffert ? 'Votre accès Nexartis est terminé' : 'Votre essai Nexartis est terminé'
+      intro = `${estOffert ? 'Votre accès offert' : 'Votre essai gratuit'} s'est terminé le <strong>${finFmt}</strong>. Votre tableau de bord est en pause, mais rien n'est perdu.`
     }
 
     const body = `
@@ -1192,28 +1205,28 @@ export async function sendRappelEcheance(params: RappelEcheanceParams): Promise<
     <p style="font-size:15px;color:#475569;line-height:1.7;">${intro}</p>
 
     <div style="background:${cardTone};border:1px solid ${cardBorder};border-radius:8px;padding:16px 20px;margin:22px 0;">
-      <p style="margin:0 0 6px;font-size:12px;color:${cardAccent};font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Vos donnees sont conservees</p>
+      <p style="margin:0 0 6px;font-size:12px;color:${cardAccent};font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Vos données sont conservées</p>
       <p style="margin:0;font-size:14px;color:#334155;line-height:1.7;">
-        Vos devis, factures, clients et chantiers restent en securite. Ils vous attendent
-        exactement comme vous les avez laisses, et redeviennent accessibles des votre abonnement.
+        Vos devis, factures, clients et chantiers restent en sécurité. Ils vous attendent
+        exactement comme vous les avez laissés, et redeviennent accessibles dès votre abonnement.
       </p>
     </div>
 
     <p style="font-size:15px;color:#475569;line-height:1.7;">
-      L'abonnement demarre a <strong>15 &euro; HT par mois</strong>, sans engagement : vous resiliez
+      L'abonnement démarre à <strong>15 &euro; HT par mois</strong>, sans engagement : vous résiliez
       quand vous voulez, en un clic, depuis votre espace.
     </p>
 
     ${btn('Choisir mon offre', 'https://nexartis.fr/dashboard/abonnement')}
 
     <p style="font-size:14px;color:#64748b;line-height:1.7;margin-top:22px;">
-      Une question, un doute, une fonction qui vous manque&nbsp;? Repondez simplement a cet email,
+      Une question, un doute, une fonction qui vous manque&nbsp;? Répondez simplement à cet email,
       c'est une vraie personne qui vous lira.
     </p>
 
     <div style="margin-top:28px;padding-top:18px;border-top:1px solid #e5e7eb;">
       <p style="margin:0;font-size:11px;color:#94a3b8;line-height:1.6;">
-        Cet email a ete envoye automatiquement par Nexartis a propos de votre compte.
+        Cet email a été envoyé automatiquement par Nexartis à propos de votre compte.
       </p>
     </div>`
 
@@ -1222,6 +1235,7 @@ export async function sendRappelEcheance(params: RappelEcheanceParams): Promise<
       subject: sujet,
       html: layout(body, { logoUrl: params.logoUrl || undefined, entrepriseNom: entNom || undefined }),
       senderName: 'Nexartis',
+      replyTo: NEXARTIS_REPLY_TO,
     })
     return true
   } catch (err) {
@@ -1232,98 +1246,140 @@ export async function sendRappelEcheance(params: RappelEcheanceParams): Promise<
 
 // ---------------------------------------------------------------------------
 // SEQUENCE D'ACTIVATION DES NOUVEAUX COMPTES
-// Ajoutee le 27/08/2026.
+// Ajoutee le 27/08/2026, revue le 10/12/2026.
 //
-// Constat chiffre sur la base du 27/08 : 10 comptes sur 18 ne se sont connectes
-// qu'UN SEUL JOUR, et 8 n'ont jamais cree le moindre devis. Le trou principal
-// n'est donc pas la fin d'essai (le rappel J-7 arrive chez quelqu'un qui a
-// oublie Nexartis depuis une semaine) mais le LENDEMAIN de l'inscription.
-//
-// Ces deux emails ne racontent pas le produit : ils demandent UNE action
-// precise et courte, avec un lien qui tombe directement dessus.
+// Sequence : bienvenue a l'inscription (sendWelcomeEmail), puis J+3 et J+10
+// (cron activation-nouveaux). But : savoir ou en est le nouvel inscrit et
+// l'inviter a repondre. Le texte s'adapte selon qu'il a deja fait un devis.
 // ---------------------------------------------------------------------------
+
+/** Nom a afficher dans « Bonjour X » : rien si vide ou laisse par defaut. */
+function nomAffichable(nom: string | null | undefined): string {
+  const n = (nom || '').trim()
+  if (!n || n.toLowerCase() === 'mon entreprise') return ''
+  return n
+}
 
 interface ActivationParams {
   to: { email: string; name?: string }
   entrepriseNom?: string | null
   logoUrl?: string | null
-  /** 1 = J+1 (aucun devis), 3 = J+3 (toujours aucun devis). */
-  etape: 1 | 3
+  /** 3 = J+3 (prise en main), 10 = J+10 (ou en etes-vous ?). */
+  etape: 3 | 10
+  /** Nombre de devis deja crees par le compte. */
+  nbDevis: number
   /** Jours restants d'essai, pour situer l'urgence sans la surjouer. */
   joursEssaiRestants: number | null
 }
 
-/** Email d'activation d'un compte qui n'a pas encore cree son premier devis. */
+/** Email de suivi d'un nouveau compte (J+3 ou J+10). Renvoie true si parti. */
 export async function sendActivationEmail(params: ActivationParams): Promise<boolean> {
   try {
-    const entNom = params.entrepriseNom || ''
+    const entNom = nomAffichable(params.entrepriseNom)
     const j = params.joursEssaiRestants
+    const aDesDevis = params.nbDevis > 0
+    const p = 'font-size:15px;color:#475569;line-height:1.7;'
 
     let sujet: string
     let titre: string
     let corps: string
+    let cta: { texte: string; url: string }
 
-    if (params.etape === 1) {
-      sujet = 'Votre premier devis Nexartis, en 2 minutes'
-      titre = 'On commence par un devis&nbsp;?'
+    if (params.etape === 3 && !aDesDevis) {
+      sujet = 'Un coup de main pour démarrer sur Nexartis ?'
+      titre = 'Comment se passe la prise en main&nbsp;?'
       corps = `
-        <p style="font-size:15px;color:#475569;line-height:1.7;">
-          Vous avez cree votre compte hier&nbsp;: merci. La meilleure facon de voir si Nexartis
-          vous convient, c'est de faire <strong>un vrai devis</strong>, pour un vrai client.
-          Comptez deux minutes.
+        <p style="${p}">
+          Vous avez créé votre compte il y a quelques jours et vous n'avez pas encore fait de devis.
+          Le plus simple pour savoir si Nexartis vous convient, c'est d'en faire <strong>un vrai</strong>,
+          pour un vrai client. Comptez deux minutes.
         </p>
         <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:16px 20px;margin:22px 0;">
-          <p style="margin:0 0 10px;font-size:12px;color:#1d4ed8;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Comment ca se passe</p>
+          <p style="margin:0 0 10px;font-size:12px;color:#1d4ed8;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Comment ça se passe</p>
           <p style="margin:0;font-size:14px;color:#334155;line-height:1.8;">
-            1. Vous choisissez un client (ou vous le creez au passage).<br/>
+            1. Vous choisissez un client (ou vous le créez au passage).<br/>
             2. Vous ajoutez vos lignes&nbsp;: le catalogue de plus de 700 prestations vous les propose.<br/>
-            3. La TVA, les mentions BTP et vos coordonnees sont ajoutees automatiquement.<br/>
-            4. Vous envoyez&nbsp;: votre client signe depuis son telephone, sans creer de compte.
+            3. La TVA, les mentions BTP et vos coordonnées sont ajoutées automatiquement.<br/>
+            4. Vous envoyez&nbsp;: votre client signe depuis son téléphone, sans créer de compte.
           </p>
-        </div>`
-    } else {
-      sujet = 'Un coup de main pour demarrer sur Nexartis&nbsp;?'
-      titre = 'Quelque chose vous a bloque&nbsp;?'
+        </div>
+        <p style="${p}">
+          Si quelque chose vous bloque (une fonction qui manque, un écran pas clair, un doute sur la
+          conformité), <strong>répondez à cet email</strong>. C'est moi qui vous lirai.
+        </p>`
+      cta = { texte: 'Créer mon premier devis', url: 'https://nexartis.fr/dashboard/devis/nouveau' }
+    } else if (params.etape === 3) {
+      sujet = 'Comment se passent vos débuts sur Nexartis ?'
+      titre = 'Comment se passe la prise en main&nbsp;?'
       corps = `
-        <p style="font-size:15px;color:#475569;line-height:1.7;">
-          Vous vous etes inscrit il y a quelques jours et vous n'avez pas encore fait de devis.
-          C'est peut-etre le manque de temps&nbsp;: c'est le quotidien du batiment. Mais si c'est
-          autre chose&mdash;une fonction qui manque, un ecran pas clair, un doute sur la conformite&mdash;
-          <strong>dites-le-moi</strong>. Repondez a cet email&nbsp;: c'est une vraie personne qui vous lira,
-          et votre retour fera evoluer le logiciel.
+        <p style="${p}">
+          Vous avez créé votre compte il y a quelques jours et vous avez déjà fait votre premier devis&nbsp;: merci&nbsp;!
+        </p>
+        <p style="${p}">
+          J'aimerais savoir comment ça se passe. Une fonction qui manque, un écran pas clair, un doute
+          sur la conformité&nbsp;? <strong>Répondez à cet email</strong>, même en deux lignes. C'est moi qui vous lirai,
+          et vos retours font évoluer le logiciel.
         </p>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 20px;margin:22px 0;">
           <p style="margin:0 0 10px;font-size:12px;color:#475569;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Les raccourcis utiles</p>
           <p style="margin:0;font-size:14px;color:#334155;line-height:1.8;">
-            &bull; Vous avez deja vos clients ailleurs&nbsp;? Importez-les depuis un fichier Excel ou CSV.<br/>
-            &bull; Vous chiffrez sur le chantier&nbsp;? Dictez votre devis a la voix.<br/>
-            &bull; Vous voulez juste voir le rendu&nbsp;? Creez un devis fictif, vous le supprimerez apres.
+            &bull; Vous avez déjà vos clients ailleurs&nbsp;? Importez-les depuis un fichier Excel ou CSV.<br/>
+            &bull; Vous chiffrez sur le chantier&nbsp;? Dictez votre devis à la voix.
           </p>
         </div>`
+      cta = { texte: 'Ouvrir mon tableau de bord', url: 'https://nexartis.fr/dashboard' }
+    } else {
+      sujet = 'Où en êtes-vous avec Nexartis ?'
+      titre = 'Où en êtes-vous&nbsp;?'
+      const constat = aDesDevis
+        ? `Cela fait dix jours que vous avez créé votre compte, et vous avez déjà fait ${params.nbDevis} devis.`
+        : `Cela fait dix jours que vous avez créé votre compte, et vous n'avez pas encore fait de devis. C'est peut-être le manque de temps&nbsp;: c'est le quotidien du bâtiment.`
+      corps = `
+        <p style="${p}">${constat}</p>
+        <p style="${p}">
+          J'aimerais savoir où vous en êtes. Trois questions, répondez simplement à cet email&nbsp;:
+        </p>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 20px;margin:22px 0;">
+          <p style="margin:0;font-size:14px;color:#334155;line-height:1.8;">
+            1. Qu'est-ce qui vous plaît ou vous fait gagner du temps&nbsp;?<br/>
+            2. Qu'est-ce qui vous freine ou vous agace&nbsp;?<br/>
+            3. Quelle fonction vous manque le plus&nbsp;?
+          </p>
+        </div>
+        <p style="${p}">Je lis chaque réponse moi-même, et je vous réponds.</p>`
+      cta = aDesDevis
+        ? { texte: 'Ouvrir mon tableau de bord', url: 'https://nexartis.fr/dashboard' }
+        : { texte: 'Créer mon premier devis', url: 'https://nexartis.fr/dashboard/devis/nouveau' }
     }
 
     const rappelEssai = (j !== null && j >= 0)
       ? `<p style="font-size:14px;color:#64748b;line-height:1.7;">Il vous reste ${j} jour${j > 1 ? 's' : ''} d'essai gratuit, sans carte bancaire.</p>`
       : ''
 
+    const unsubUrl = buildUnsubscribeUrl(params.to.email)
+
     const body = `
     <h2 style="margin:0 0 12px;font-size:22px;color:#0f1a3a;font-weight:800;">${titre}</h2>
-    <p style="font-size:15px;color:#475569;line-height:1.7;">Bonjour${entNom ? ` ${entNom}` : ''},</p>
+    <p style="${p}">Bonjour${entNom ? ` ${entNom}` : ''},</p>
     ${corps}
-    ${btn(params.etape === 1 ? 'Creer mon premier devis' : 'Ouvrir mon tableau de bord',
-          params.etape === 1 ? 'https://nexartis.fr/dashboard/devis/nouveau' : 'https://nexartis.fr/dashboard')}
+    ${btn(cta.texte, cta.url)}
     ${rappelEssai}
-    <div style="margin-top:28px;padding-top:18px;border-top:1px solid #e5e7eb;">
-      <p style="margin:0;font-size:11px;color:#94a3b8;line-height:1.6;">
-        Cet email a ete envoye automatiquement par Nexartis a propos de votre compte.
-      </p>
-    </div>`
+    <p style="font-size:14px;color:#0f1a3a;line-height:1.6;margin-top:24px;border-top:1px solid #e5e7eb;padding-top:20px;">
+      <strong style="font-size:15px;">Jérémy Schmitt</strong><br/>
+      <span style="color:#64748b;font-size:13px;">Fondateur — Nexartis</span>
+    </p>`
 
     await sendEmail({
       to: { email: params.to.email, name: params.to.name || entNom || params.to.email },
-      subject: sujet.replace(/&nbsp;/g, ' '),
-      html: layout(body, { logoUrl: params.logoUrl || undefined, entrepriseNom: entNom || undefined }),
+      subject: sujet,
+      html: layout(body, {
+        entrepriseNom: 'Nexartis',
+        logoUrl: 'https://nexartis.fr/images/logo-nexartis.png',
+        unsubscribeUrl: unsubUrl,
+      }),
       senderName: 'Nexartis',
+      listUnsubscribeUrl: unsubUrl,
+      replyTo: NEXARTIS_REPLY_TO,
     })
     return true
   } catch (err) {

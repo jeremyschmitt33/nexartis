@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { constantTimeEqual } from '@/lib/security/constant-time'
 import { createClient } from '@supabase/supabase-js'
-import { sendActivationEmail } from '@/lib/email'
+import { sendActivationEmail, isOptedOut } from '@/lib/email'
+import { emailDuCompte } from '@/lib/email-compte'
 import { accesOuvert, joursRestants, type AbonnementEtat } from '@/lib/abonnement'
 
 /**
@@ -19,20 +20,22 @@ import { accesOuvert, joursRestants, type AbonnementEtat } from '@/lib/abonnemen
  * ailleurs : le LENDEMAIN de l'inscription. C'est ce que traite ce cron.
  *
  * ------------------------------------------------------------------------
- * REGLES
+ * REGLES (revues le 10/12/2026 a la demande de Jeremy)
  * ------------------------------------------------------------------------
- *   - J+1 : compte cree il y a 1 a 2 jours, AUCUN devis  -> email "premier devis".
- *   - J+3 : compte cree il y a 3 a 5 jours, TOUJOURS aucun devis -> email
- *     "qu'est-ce qui vous a bloque ?", qui invite a repondre.
- *   - Des qu'un devis existe, plus rien n'est envoye : l'utilisateur est active,
- *     c'est le seul signal qui compte.
- *   - Uniquement les comptes dont l'acces est encore ouvert (inutile de pousser
- *     a creer un devis quelqu'un qui est deja bloque : c'est le cron
- *     echeances-abonnement qui lui parle).
- *   - Fenetres larges (1-2 j, 3-5 j) pour absorber une execution manquee.
+ * Sequence : email de bienvenue a l'inscription (route send-welcome), puis :
+ *   - J+3  : compte cree il y a 3 a 5 jours -> "comment se passe la prise en
+ *     main ?". Texte adapte selon qu'il a deja fait un devis ou non.
+ *   - J+10 : compte cree il y a 10 a 12 jours -> "ou en etes-vous ?", qui
+ *     invite a repondre. Texte adapte de la meme facon.
+ *   - L'ancien J+1 est supprime (trop rapproche de l'email de bienvenue).
+ *   - Uniquement les comptes dont l'acces est encore ouvert.
+ *   - Un compte desinscrit des emails d'information (email_optouts) ne recoit rien.
+ *   - Fenetres larges (3-5 j, 10-12 j) pour absorber une execution manquee.
+ *   - Adresse : celle de l'entreprise, sinon celle de connexion (emailDuCompte).
+ *     Avant le 10/12/2026, les comptes sans email d'entreprise etaient sautes.
  *
- * Idempotence : colonnes activation_j1_envoye_le / activation_j3_envoye_le
- * (migration `activation_nouveaux_comptes`). Tampon pose apres envoi reussi.
+ * Idempotence : colonnes activation_j3_envoye_le / activation_j10_envoye_le
+ * (activation_j1_envoye_le n'est plus utilisee). Tampon pose apres envoi reussi.
  *
  * Securite : CRON_SECRET via header Authorization: Bearer ...
  * Planifie via vercel.json -> "0 7 * * *".
@@ -55,8 +58,8 @@ type EntrepriseRow = {
   abonnement_expire_at: string | null
   created_at: string | null
   stripe_subscription_id: string | null
-  activation_j1_envoye_le: string | null
   activation_j3_envoye_le: string | null
+  activation_j10_envoye_le: string | null
 }
 
 /** Jours entiers ecoules depuis une date ISO. */
@@ -84,14 +87,14 @@ export async function GET(req: NextRequest) {
     { auth: { autoRefreshToken: false, persistSession: false } },
   )
 
-  // On ne balaie que les comptes recents : au-dela de 6 jours, la sequence
-  // d'activation n'a plus lieu d'etre (c'est l'echeance qui prend le relais).
-  const depuis = new Date(Date.now() - 6 * 86_400_000).toISOString()
+  // On ne balaie que les comptes recents : au-dela de 13 jours, la sequence
+  // n'a plus lieu d'etre (c'est l'echeance qui prend le relais).
+  const depuis = new Date(Date.now() - 13 * 86_400_000).toISOString()
 
   const { data, error } = await supabase
     .from('entreprises')
     .select(
-      'id, user_id, nom, email, logo_url, abonnement_type, trial_started_at, abonnement_expire_at, created_at, stripe_subscription_id, activation_j1_envoye_le, activation_j3_envoye_le',
+      'id, user_id, nom, email, logo_url, abonnement_type, trial_started_at, abonnement_expire_at, created_at, stripe_subscription_id, activation_j3_envoye_le, activation_j10_envoye_le',
     )
     .gte('created_at', depuis)
 
@@ -107,15 +110,13 @@ export async function GET(req: NextRequest) {
 
   for (const ent of lignes) {
     if (envoyes >= MAX_EMAILS) break
-    if (!ent.email) { ignores++; continue }
-
     const age = joursDepuis(ent.created_at)
     if (age === null) { ignores++; continue }
 
     // Quelle etape ce compte attend-il, d'apres son age et ses tampons ?
-    let etape: 1 | 3 | null = null
-    if (age >= 1 && age <= 2 && !ent.activation_j1_envoye_le) etape = 1
-    else if (age >= 3 && age <= 5 && !ent.activation_j3_envoye_le) etape = 3
+    let etape: 3 | 10 | null = null
+    if (age >= 3 && age <= 5 && !ent.activation_j3_envoye_le) etape = 3
+    else if (age >= 10 && age <= 12 && !ent.activation_j10_envoye_le) etape = 10
 
     if (etape === null) { ignores++; continue }
 
@@ -123,7 +124,11 @@ export async function GET(req: NextRequest) {
     const etat = ent as unknown as AbonnementEtat
     if (!accesOuvert(etat)) { ignores++; continue }
 
-    // LE signal d'activation : a-t-il cree un devis ? Si oui, on se tait.
+    const destinataire = await emailDuCompte(supabase, ent)
+    if (!destinataire) { ignores++; continue }
+    if (await isOptedOut(destinataire)) { ignores++; continue }
+
+    // A-t-il deja cree un devis ? Le texte de l'email en depend.
     const { count, error: devisErr } = await supabase
       .from('devis')
       .select('id', { count: 'exact', head: true })
@@ -134,19 +139,18 @@ export async function GET(req: NextRequest) {
       ignores++
       continue
     }
-    if ((count ?? 0) > 0) { ignores++; continue }
-
     const ok = await sendActivationEmail({
-      to: { email: ent.email, name: ent.nom || undefined },
+      to: { email: destinataire, name: ent.nom || undefined },
       entrepriseNom: ent.nom,
       logoUrl: ent.logo_url,
       etape,
+      nbDevis: count ?? 0,
       joursEssaiRestants: joursRestants(etat),
     })
 
     if (!ok) { echecs.push(ent.id); continue }
 
-    const champ = etape === 1 ? 'activation_j1_envoye_le' : 'activation_j3_envoye_le'
+    const champ = etape === 3 ? 'activation_j3_envoye_le' : 'activation_j10_envoye_le'
     const { error: updErr } = await supabase
       .from('entreprises')
       .update({ [champ]: new Date().toISOString() })
