@@ -1,6 +1,6 @@
 ---
 title: "Vertuoza avis 2026 : prix, limites, alternative TPE"
-description: "Vertuoza cible les PME du bâtiment, sans essai gratuit ni prix public. Comparatif honnête + alternative artisan à 25€/mois sans engagement."
+description: "Vertuoza avis : un logiciel pensé pour les PME du bâtiment, sans essai gratuit ni prix public. Comparatif honnête et alternative artisan à 25 €/mois."
 category: "Comparatifs concurrents"
 author:
   name: "Jérémy Schmitt"
