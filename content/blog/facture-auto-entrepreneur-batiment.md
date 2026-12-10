@@ -4,7 +4,7 @@ description: "Toutes les mentions à faire figurer sur une facture auto-entrepre
 slug: "facture-auto-entrepreneur-batiment"
 category: "Devis & facture"
 date: "18 juin 2026"
-updated: "2026-06-18"
+updated: "2026-12-10"
 publishedDate: "2026-06-18"
 readingTime: "10 min"
 heroImage: ""
@@ -49,7 +49,7 @@ Voici le tableau récapitulatif des mentions générales attendues sur une **fac
 | Numéro SIRET | 14 chiffres de votre micro-entreprise |
 | Adresse professionnelle | Siège de l'activité |
 | Identité et adresse du client | Nom et adresse de facturation |
-| SIREN du client (B2B) | Obligatoire pour un client professionnel à compter du 1er septembre 2026 |
+| SIREN du client (B2B) | Obligatoire pour un client professionnel à partir du 1er septembre 2027 pour les micro-entreprises |
 | Date de la prestation | Date d'exécution ou de fin des travaux |
 | Détail des prestations | Désignation, quantité, prix unitaire HT |
 | Montant total à payer | Total net, en euros |
@@ -61,9 +61,9 @@ L'**indemnité forfaitaire de recouvrement** de 40 € et le taux de pénalités
 
 Pour aller plus loin sur la gestion des retards, notre guide sur la [relance facture impayée artisan](/blog/relance-facture-impayee-artisan) explique comment réagir étape par étape.
 
-## La nouveauté 2026 : le SIREN du client en B2B
+## Le SIREN du client en B2B : nouvelle mention en 2027
 
-La réforme de la facturation électronique introduit une mention supplémentaire pour les factures adressées à un client professionnel. À compter du **1er septembre 2026**, le **SIREN du client** devient une mention obligatoire sur toute facture B2B : il ne sert plus seulement à identifier le client, il devient une clé de routage de la facture électronique dans le futur système.
+La réforme de la facturation électronique introduit une mention supplémentaire pour les factures adressées à un client professionnel. Elle s'applique depuis le 1er septembre 2026 aux grandes entreprises et aux ETI, et à partir du **1er septembre 2027** pour les PME et les micro-entreprises, selon [service-public.gouv.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F31808) : le **SIREN du client** devient alors une mention obligatoire sur toute facture B2B. Il ne sert plus seulement à identifier le client, il devient une clé de routage de la facture électronique dans le futur système.
 
 Cette obligation ne vise que les clients qui disposent d'un SIREN, c'est-à-dire les entreprises et professionnels. Pour un chantier chez un particulier en B2C, aucun SIREN ne peut être demandé : la mention ne s'applique pas. Pensez donc, dès maintenant, à collecter le numéro SIREN de vos clients professionnels et à le vérifier au Répertoire national des entreprises. Le calendrier complet est présenté par l'[URSSAF](https://www.autoentrepreneur.urssaf.fr/portail/accueil/une-question/toutes-les-fiches-pratiques/rediger-une-facture.html).
 
@@ -75,7 +75,7 @@ Dans ce cas, une mention précise est imposée sur chaque **facture auto-entrepr
 
 Les seuils de la franchise en base restent inchangés pour 2026, après le rejet par le Parlement du projet de seuil unique à 25 000 € : **37 500 €** pour les prestations de services et **85 000 €** pour la vente de biens, avec des seuils majorés respectifs de 41 250 € et 93 500 €, selon [impots.gouv.fr](https://www.impots.gouv.fr/professionnel/je-beneficie-de-la-franchise-en-base-de-tva). Au-delà, vous basculez dans le régime réel et devez facturer la TVA. Pour une activité mixte de travaux, c'est souvent le seuil des prestations de services qui s'applique à la main-d'œuvre.
 
-> À compter du 1er septembre 2026, la formulation classique « TVA non applicable, art. 293 B du CGI » devra évoluer vers une référence au code des impositions sur les biens et services, avec une tolérance annoncée pour l'ancienne référence. Surveillez cette transition.
+> À compter du **1er janvier 2027**, la mention devient « TVA non applicable, article L. 233-3 du CIBS », à la suite de la recodification de la TVA dans le code des impositions sur les biens et services (report décidé par l'ordonnance n° 2026-671 du 27 juillet 2026). L'ancienne référence à l'article 293 B du CGI reste admise jusqu'au 30 juin 2028.
 
 Le sujet de la TVA dans le BTP est plus large que la seule franchise : taux réduits sur la rénovation, attestations, autoliquidation. Notre article dédié à la [TVA travaux bâtiment](/blog/tva-travaux-batiment) détaille ces cas.
 
@@ -145,33 +145,33 @@ S'ajoutent des sanctions lourdes pour les cas de fraude caractérisée à la fac
 
 > Une seule facture mal rédigée déclenche rarement une catastrophe, mais l'accumulation d'erreurs sur des dizaines de documents construit un risque réel de redressement et d'amende. La régularité de la conformité compte autant que la conformité ponctuelle.
 
-## Automatiser la conformité de vos factures
+## Centraliser vos factures avec Nexartis
 
 Retenir une douzaine de mentions et les recopier sur chaque facture devient vite source d'erreurs, surtout en fin de chantier quand le temps manque. C'est précisément là qu'un outil dédié change la donne.
 
-[Nexartis](/) est un logiciel français de devis, factures, planning et suivi de chantier pensé pour les artisans du BTP. Les mentions légales obligatoires, dont la franchise de TVA et la référence à votre assurance décennale, sont appliquées automatiquement sur chaque document, sans ressaisie.
+[Nexartis](/) est un logiciel français de devis, factures, planning et suivi de chantier pensé pour les artisans du BTP. Devis, planning et factures sont rattachés au même chantier.
 
-L'outil propose aussi la signature électronique des devis et les relances automatiques des factures impayées. L'essai est gratuit pendant 14 jours sans engagement, et l'abonnement démarre à 15 €/mois. Vous pouvez comparer les formules sur la page [tarifs](/tarifs).
+L'essai est gratuit pendant 14 jours, sans carte bancaire, et l'abonnement démarre à 15 € HT par mois. Vous pouvez comparer les formules sur la page [tarifs](/tarifs).
 
 Pour les artisans qui débutent en micro-entreprise, notre guide du [logiciel artisan auto-entrepreneur](/logiciel-artisan-auto-entrepreneur) détaille les fonctionnalités utiles dès la première facture.
 
-## Et la facturation électronique en 2026
+## La facturation électronique pour les micro-entrepreneurs
 
-La réforme de la facturation électronique concerne aussi les micro-entrepreneurs du bâtiment. À compter du 1er septembre 2026, vous devrez être en capacité de recevoir des factures électroniques, et vous aurez jusqu'au 1er septembre 2027 pour les émettre, selon le calendrier de l'URSSAF.
+La réforme de la facturation électronique concerne aussi les micro-entrepreneurs du bâtiment. Depuis le 1er septembre 2026, vous devez être en capacité de recevoir des factures électroniques, et vous avez jusqu'au 1er septembre 2027 pour les émettre, selon le calendrier officiel.
 
-Même en franchise de TVA, vous êtes considéré comme assujetti à la TVA au sens juridique. Vous entrez donc dans le champ de cette obligation, contrairement à une idée répandue. C'est aussi à cette date qu'entre en vigueur l'obligation de mentionner le SIREN du client professionnel, évoquée plus haut.
+Même en franchise de TVA, vous êtes considéré comme assujetti à la TVA au sens juridique. Vous entrez donc dans le champ de cette obligation, contrairement à une idée répandue. L'obligation de mentionner le SIREN du client professionnel entre en vigueur avec l'obligation d'émission, soit le 1er septembre 2027 pour les micro-entreprises.
 
-Anticiper cette transition évite une mise en conformité dans l'urgence. Notre dossier sur la [facturation électronique artisan](/blog/facturation-electronique-artisan) explique le calendrier et les démarches à prévoir.
+Anticiper cette transition évite une mise en conformité dans l'urgence. Notre guide sur la [facture électronique auto-entrepreneur](/blog/facture-electronique-auto-entrepreneur) détaille vos obligations, le cas des clients particuliers et le débat sur un report. Le dossier sur la [facturation électronique artisan](/blog/facturation-electronique-artisan) présente le calendrier général de la réforme.
 
 ## Questions fréquentes
 
 ### Faut-il mettre la mention de TVA sur une facture auto-entrepreneur en franchise
 
-Oui. Si vous bénéficiez de la franchise en base, la mention « TVA non applicable, article 293 B du CGI » est obligatoire sur chaque facture. Elle justifie l'absence de TVA et son oubli vous expose à un redressement. À partir du 1er septembre 2026, une nouvelle référence au code des impositions sur les biens et services remplacera progressivement cette formulation.
+Oui. Si vous bénéficiez de la franchise en base, la mention « TVA non applicable, article 293 B du CGI » est obligatoire sur chaque facture. Elle justifie l'absence de TVA et son oubli vous expose à un redressement. À partir du 1er janvier 2027, elle renvoie à l'article L. 233-3 du CIBS ; l'ancienne formulation reste admise jusqu'au 30 juin 2028.
 
-### Le SIREN du client est-il obligatoire sur ma facture en 2026
+### Le SIREN du client est-il obligatoire sur ma facture
 
-Pour un client professionnel, oui, à compter du 1er septembre 2026, dans le cadre de la réforme de la facturation électronique. Le SIREN du client devient une mention obligatoire et une clé de routage. Pour un chantier chez un particulier, qui ne possède pas de SIREN, cette mention ne s'applique pas.
+Pour un client professionnel, oui, à partir du 1er septembre 2027 pour une micro-entreprise, dans le cadre de la réforme de la facturation électronique. Le SIREN du client devient une mention obligatoire et une clé de routage. Pour un chantier chez un particulier, qui ne possède pas de SIREN, cette mention ne s'applique pas.
 
 ### Un auto-entrepreneur du bâtiment doit-il mentionner son assurance décennale sur ses factures
 

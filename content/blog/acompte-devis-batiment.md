@@ -1,10 +1,10 @@
 ---
 title: "Acompte sur devis bâtiment : combien demander et comment le facturer"
-description: "Acompte devis bâtiment : quel pourcentage demander, comment rédiger la facture d'acompte conforme et gérer la TVA et la retenue de garantie en 2026."
+description: "Acompte devis bâtiment : quel pourcentage demander, comment rédiger une facture d'acompte conforme et appliquer la bonne TVA en 2026."
 slug: "acompte-devis-batiment"
 category: "Devis & facture"
 date: "18 juin 2026"
-updated: "2026-06-18"
+updated: "2026-12-10"
 publishedDate: "2026-06-18"
 readingTime: "9 min"
 heroImage: ""
@@ -13,7 +13,7 @@ author:
   role: "Fondateur de Nexartis, à l'écoute des artisans du BTP"
   bio: "Jérémy Schmitt a fondé Nexartis avec une obsession : créer le logiciel ultime pour les artisans français. En écoutant chaque jour les besoins du terrain — devis, factures, planning, chantiers — il développe un outil pensé pour leur réalité quotidienne."
 authorRole: "Fondateur de Nexartis, à l'écoute des artisans du BTP"
-tags: ["acompte devis bâtiment", "facture d'acompte", "TVA sur acompte", "retenue de garantie", "devis artisan", "trésorerie BTP", "mentions légales facture"]
+tags: ["acompte devis bâtiment", "facture d'acompte", "TVA sur acompte", "devis artisan", "trésorerie BTP", "mentions légales facture"]
 canonical: "https://nexartis.fr/blog/acompte-devis-batiment"
 ogImage: ""
 ---
@@ -67,7 +67,7 @@ Si vous construisez vos devis avec méthode, la question de l'acompte se règle 
 
 ## La facture d'acompte : une obligation, pas une option
 
-Dès que vous encaissez un acompte, vous devez émettre une facture d'acompte. Ce n'est pas un simple reçu : c'est un document comptable qui ouvre des droits et des obligations, notamment en matière de TVA. L'oublier vous expose à un redressement.
+Dès que vous encaissez un acompte, vous devez émettre une facture d'acompte. Cette facture a une portée comptable : elle ouvre des droits et des obligations, notamment en matière de TVA. L'oublier vous expose à un redressement.
 
 La facture d'acompte doit comporter des mentions précises. Elles reprennent l'essentiel d'une facture classique, avec quelques spécificités liées à sa nature partielle.
 
@@ -120,17 +120,11 @@ Concrètement, votre facture d'acompte doit faire apparaître la TVA corresponda
 
 Une erreur classique consiste à émettre une facture d'acompte "hors TVA" en pensant régulariser plus tard. C'est une faute : la TVA collectée sur l'acompte doit être reversée à l'État sur la bonne période. Les règles officielles figurent sur le portail de l'administration et au BOFiP : [TVA, fait générateur et exigibilité au BOFiP](https://bofip.impots.gouv.fr/bofip/534-PGP.html).
 
-## La retenue de garantie de 5 %
+## Acompte et retenue de garantie : deux mécanismes distincts
 
-Sur certains marchés de travaux, le client peut appliquer une **retenue de garantie de 5 %** sur les sommes dues. Encadrée par la loi du 16 juillet 1971, elle sert à couvrir d'éventuelles malfaçons constatées à la réception du chantier. Elle ne se confond pas avec l'acompte : l'acompte est une avance que le client vous verse, la retenue de garantie est une somme qu'il conserve temporairement.
+Sur certains marchés de travaux, le client peut appliquer une **retenue de garantie plafonnée à 5 %** sur les sommes dues, dans le cadre de la loi du 16 juillet 1971. Elle ne se confond pas avec l'acompte : l'acompte est une avance que le client vous verse, la retenue de garantie est une somme qu'il conserve temporairement pour garantir la levée des réserves formulées à la réception.
 
-Trois règles protègent l'artisan et méritent votre attention.
-
-- La retenue de garantie doit être **prévue expressément dans le contrat** ; sans clause écrite, le client ne peut pas l'appliquer
-- La somme retenue doit être **consignée** auprès d'un tiers (consignation) ou remplacée par une caution bancaire, et non simplement gardée par le client
-- À l'expiration d'**un an après la réception** des travaux, la somme vous est versée si aucune réserve motivée n'a été notifiée
-
-Si le client n'a pas consigné la retenue auprès d'un dépositaire, vous pouvez en exiger le paiement même en présence de réserves. Le détail de la loi est consultable sur Légifrance : [loi du 16 juillet 1971 sur la retenue de garantie](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000687670). Pensez à proposer une **caution bancaire** en alternative à la consignation : elle libère votre trésorerie tout en rassurant le client.
+Trois conditions l'encadrent : une clause écrite au contrat, la consignation chez un tiers ou une caution bancaire, et une libération au plus tard un an après la réception. Le calcul, la clause type et la démarche de récupération figurent dans notre guide sur la [retenue de garantie](/blog/retenue-de-garantie).
 
 ## Un modèle de clause d'acompte à insérer dans vos devis
 
@@ -142,11 +136,11 @@ Cette clause sécurise votre démarrage de chantier et clarifie la nature juridi
 
 ## Gérez vos acomptes sans erreur avec Nexartis
 
-Calculer le bon pourcentage, générer une facture d'acompte conforme, déduire correctement l'acompte sur la facture de solde et déclarer la TVA au bon moment : ces étapes laissent peu de place à l'approximation. C'est précisément ce que [Nexartis](/) automatise pour les artisans du bâtiment.
+Calculer le bon pourcentage, générer une facture d'acompte conforme, déduire correctement l'acompte sur la facture de solde et déclarer la TVA au bon moment : ces étapes laissent peu de place à l'approximation. [Nexartis](/) est un logiciel de devis et de factures conçu pour les artisans du bâtiment.
 
-Le logiciel génère vos **factures d'acompte avec les mentions légales obligatoires**, calcule la TVA exigible, fait signer vos devis en ligne et déclenche des relances automatiques sur les soldes non réglés. Vous suivez vos chantiers, votre planning et votre trésorerie depuis une seule interface française.
+Devis, planning et factures sont rattachés au **même chantier**, ce qui facilite le suivi de vos acomptes jusqu'à la facture de solde.
 
-L'essai est gratuit pendant 14 jours sans engagement, puis les abonnements démarrent à 15 €/mois. Découvrez les fonctionnalités sur la page [logiciel de devis et factures](/logiciel-devis-factures) ou consultez les [tarifs](/tarifs) en détail.
+L'essai est gratuit pendant 14 jours, sans carte bancaire, puis les abonnements démarrent à 15 € HT par mois. Découvrez les fonctionnalités sur la page [logiciel de devis et factures](/logiciel-devis-factures) ou consultez les [tarifs](/tarifs) en détail.
 
 ## Questions fréquentes
 
@@ -166,6 +160,6 @@ L'acompte engage fermement les deux parties, sans rétractation possible. Les ar
 
 Oui. Depuis le 1er janvier 2023, **la TVA sur acompte est exigible dès l'encaissement**, pour les services comme pour les biens. Votre facture d'acompte doit donc faire apparaître la TVA au taux applicable à vos travaux, déclarée sur la période de l'encaissement.
 
-### Comment fonctionne la retenue de garantie de 5 %
+### L'acompte et la retenue de garantie se cumulent-ils
 
-Prévue par la loi de 1971, elle permet au client de retenir 5 % des sommes dues pour couvrir d'éventuelles malfaçons. Elle doit être inscrite au contrat et consignée auprès d'un tiers. La somme vous est restituée **un an après la réception** si aucune réserve motivée n'a été notifiée. En cas d'impayé sur le solde, voyez aussi notre guide sur la [relance de facture impayée](/blog/relance-facture-impayee-artisan).
+Oui. L'acompte est une avance versée au démarrage, déduite ensuite des factures. La retenue de garantie, au plus 5 %, est prélevée sur chaque paiement si le contrat la prévoit, puis restituée **un an après la réception**, sauf opposition motivée : d'où l'importance d'un [PV de réception de travaux](/blog/pv-reception-travaux) daté. Le détail figure dans notre guide sur la [retenue de garantie](/blog/retenue-de-garantie). En cas d'impayé sur le solde, voyez aussi notre guide sur la [relance de facture impayée](/blog/relance-facture-impayee-artisan).

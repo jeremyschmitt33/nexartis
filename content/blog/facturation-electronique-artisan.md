@@ -4,7 +4,7 @@ description: "Facturation électronique artisan : qui est concerné, à quelles 
 slug: "facturation-electronique-artisan"
 category: "Réglementation"
 date: "18 juin 2026"
-updated: "2026-06-18"
+updated: "2026-12-10"
 publishedDate: "2026-06-18"
 readingTime: "10 min"
 heroImage: ""
@@ -18,13 +18,13 @@ canonical: "https://nexartis.fr/blog/facturation-electronique-artisan"
 ogImage: ""
 ---
 
-La facturation électronique devient obligatoire pour toutes les entreprises françaises, y compris les artisans du bâtiment, selon un calendrier qui s'étale sur 2026 et 2027. Concrètement : **à partir du 1er septembre 2026, vous devrez être en mesure de recevoir vos factures fournisseurs au format électronique**, quelle que soit la taille de votre entreprise. L'obligation d'**émettre** vos propres factures arrive ensuite, et sa date dépend de la taille de votre structure.
+La facturation électronique devient obligatoire pour toutes les entreprises françaises, y compris les artisans du bâtiment, selon un calendrier qui s'étale sur 2026 et 2027. Concrètement : depuis le **1er septembre 2026**, vous devez être en mesure de recevoir vos factures fournisseurs au format électronique, quelle que soit la taille de votre entreprise. L'obligation d'**émettre** vos propres factures arrive ensuite, et sa date dépend de la taille de votre structure.
 
 Ce qui change concrètement pour vous : dès **septembre 2026**, vous devez vous être inscrit sur une plateforme agréée pour recevoir les factures électroniques de vos fournisseurs, mais vous continuez à émettre vos factures comme aujourd'hui. À partir de **septembre 2027**, en tant que TPE, PME ou micro-entreprise, vous devez aussi émettre toutes vos factures professionnelles au format électronique via cette plateforme. La première échéance est une question de réception, la seconde d'émission.
 
 Cette réforme inquiète beaucoup d'artisans, souvent par crainte d'une complexité technique ou de coûts cachés. Dans les faits, elle est conçue pour simplifier les échanges et réduire la paperasse, à condition d'utiliser un outil adapté. Cet article fait le point sur les dates, les acteurs, les coûts et les démarches concrètes.
 
-> Recevoir des factures électroniques sera obligatoire pour tous au 1er septembre 2026. Émettre les vôtres deviendra obligatoire au 1er septembre 2027 si vous êtes une TPE, une PME ou une micro-entreprise. Vous passerez par une plateforme agréée par l'État, pas par un portail public gratuit.
+> Recevoir des factures électroniques est obligatoire pour tous depuis le 1er septembre 2026. Émettre les vôtres deviendra obligatoire au 1er septembre 2027 si vous êtes une TPE, une PME ou une micro-entreprise. Vous passerez par une plateforme agréée par l'État, pas par un portail public gratuit.
 
 ## Qui est concerné et à quelles dates
 
@@ -40,9 +40,9 @@ Voici le calendrier officiel, tel que publié par l'administration fiscale.
 | PME et petites entreprises | 1er septembre 2026 | 1er septembre 2027 |
 | TPE et micro-entreprises | 1er septembre 2026 | 1er septembre 2027 |
 
-La plupart des artisans figurent sur les deux dernières lignes de ce tableau. **Vous devrez donc accepter des factures électroniques de vos fournisseurs dès septembre 2026, et émettre les vôtres au format électronique à partir de septembre 2027.**
+La plupart des artisans figurent sur les deux dernières lignes de ce tableau. Vous devez donc accepter des factures électroniques de vos fournisseurs depuis **septembre 2026**, et émettre les vôtres au format électronique à partir de **septembre 2027**.
 
-Un point de vigilance : ce calendrier a déjà été reporté par le passé. Les dates ci-dessus sont celles en vigueur à ce jour, mais il reste utile de vérifier régulièrement leur actualité sur les sites officiels, dont les liens figurent en fin d'article.
+Un point de vigilance : ce calendrier a déjà été reporté par le passé, et un nouveau report a été débattu à l'automne 2026. Au 10 décembre 2026, aucun n'a été adopté : le Sénat a rejeté les amendements d'assouplissement le 28 novembre. L'état du débat sur le [report de la facture électronique](/blog/facture-electronique-auto-entrepreneur) est suivi dans notre guide dédié aux micro-entrepreneurs.
 
 ## Ce qu'est réellement une facture électronique
 
@@ -94,7 +94,7 @@ Une facture électronique ne se range pas comme un PDF dans un dossier : elle do
 
 ## Ce que vous devez faire dès maintenant
 
-Même si l'obligation d'émettre vous concerne en 2027, certaines démarches gagnent à être anticipées. La première consiste à vous assurer que vous pourrez **recevoir** des factures électroniques dès septembre 2026, ce qui suppose d'avoir choisi une solution compatible avant cette échéance.
+Même si l'obligation d'émettre vous concerne en 2027, certaines démarches gagnent à être anticipées. La première consiste à vous assurer que vous pouvez bien **recevoir** des factures électroniques, obligatoire depuis septembre 2026, ce qui suppose d'avoir choisi une plateforme agréée.
 
 La transition est aussi l'occasion de fiabiliser vos données clients et fournisseurs. Une facture électronique exige un numéro SIREN correct, une adresse exacte et un numéro de TVA valide pour chaque interlocuteur. Un fichier client propre vous évitera des rejets de factures le moment venu.
 
@@ -110,7 +110,7 @@ En anticipant ces points, vous éviterez la précipitation des dernières semain
 
 ## Ce que vous risquez en cas de non-conformité
 
-Au-delà du blocage pratique de vos échanges avec vos clients et fournisseurs professionnels, l'absence de conformité expose à des sanctions financières prévues par la réforme. Le défaut d'émission d'une facture au format électronique, lorsqu'elle est obligatoire, peut donner lieu à une amende par facture, plafonnée par année civile. Le manquement aux obligations de transmission des données (e-reporting) est sanctionné dans des conditions comparables, là aussi avec un plafond annuel.
+Au-delà du blocage pratique de vos échanges avec vos clients et fournisseurs professionnels, l'absence de conformité expose à des sanctions financières prévues par la réforme. Le défaut d'émission d'une facture au format électronique, lorsqu'elle est obligatoire, peut donner lieu à une amende par facture, plafonnée par année civile. Le manquement aux obligations de transmission des données (e-reporting) est sanctionné dans des conditions comparables, là aussi avec un plafond annuel. Depuis la loi de finances pour 2026, l'amende est de **50 € par facture** non émise au format électronique et de **500 € par transmission** manquante, dans la limite de 15 000 € par an pour chacune.
 
 L'enjeu n'est pas seulement l'amende. Un client professionnel soumis à l'obligation de réception pourra refuser une facture qui ne lui parvient pas au bon format, par la bonne plateforme. Dans la pratique, c'est ce refus qui fait le plus de dégâts : une facture non conforme, c'est un paiement qui se décale. Se mettre en règle, c'est donc d'abord sécuriser votre encaissement, pas seulement éviter une pénalité.
 
@@ -120,19 +120,19 @@ Un mot sur la mécanique d'ensemble, utile pour comprendre pourquoi un simple e-
 
 Pour vous, artisan, cette plomberie reste invisible : vous saisissez une facture, et la plateforme se charge de l'acheminer au bon endroit, au bon format. Mais elle explique pourquoi la qualité de vos données clients (un SIREN exact, surtout) conditionne le bon acheminement de vos factures. Une donnée erronée, et la facture n'atteint pas sa cible.
 
-## Micro-entreprise et auto-entrepreneur : un cas fréquent dans le bâtiment
+## Le cas des micro-entreprises du bâtiment
 
-Beaucoup d'artisans exercent en micro-entreprise, parfois en franchise de TVA. La réforme s'applique aussi à eux : un auto-entrepreneur du bâtiment devra recevoir des factures électroniques au 1er septembre 2026 et émettre les siennes au 1er septembre 2027.
+Beaucoup d'artisans exercent en micro-entreprise, parfois en franchise de TVA. La réforme s'applique aussi à eux : un auto-entrepreneur du bâtiment doit recevoir des factures électroniques depuis le 1er septembre 2026 et devra émettre les siennes à partir du 1er septembre 2027.
 
-Le fait d'être en franchise de TVA ne dispense pas de la facturation électronique entre professionnels. En revanche, la mention « TVA non applicable, article 293 B du CGI » devra continuer à figurer sur vos factures, et un bon logiciel l'ajoute automatiquement.
+Le fait d'être en franchise de TVA ne dispense pas de la facturation électronique entre professionnels. La mention de franchise continue de figurer sur vos factures. À partir du 1er janvier 2027, elle renvoie à l'article L. 233-3 du CIBS, l'ancienne référence à l'article 293 B du CGI restant admise jusqu'au 30 juin 2028.
 
-Pour approfondir ce cas précis, vous pouvez consulter notre guide dédié à la [facture auto-entrepreneur bâtiment](/blog/facture-auto-entrepreneur-batiment) en micro-entreprise, qui détaille les mentions obligatoires et les pièges courants. Si vous débutez vos chiffrages, notre article sur la manière de [faire un devis dans le bâtiment](/blog/comment-faire-devis-batiment) complète utilement cette lecture.
+Les clients particuliers, l'e-reporting, les sanctions et l'état du débat sur un éventuel report sont détaillés dans notre guide dédié à la [facture électronique auto-entrepreneur](/blog/facture-electronique-auto-entrepreneur). Pour les mentions à faire figurer sur vos factures, consultez aussi la [facture auto-entrepreneur bâtiment](/blog/facture-auto-entrepreneur-batiment). Si vous débutez vos chiffrages, notre article sur la manière de [faire un devis dans le bâtiment](/blog/comment-faire-devis-batiment) complète utilement cette lecture.
 
-## Préparer votre passage à la facture électronique avec Nexartis
+## Centraliser vos devis et factures avec Nexartis
 
-[Nexartis](/) est un logiciel français de devis, de factures, de planning et de suivi de chantier, conçu pour les artisans du BTP et pensé pour vous mettre en conformité avec la réforme de la facturation électronique. Il génère vos documents avec les mentions légales obligatoires, propose la signature électronique des devis et automatise vos relances de paiement.
+[Nexartis](/) est un logiciel français de devis, de factures, de planning et de suivi de chantier, conçu pour les artisans du BTP. Devis, planning et factures sont rattachés au même chantier.
 
-Notre [logiciel de devis et factures](/logiciel-devis-factures) reste simple à prendre en main, même si vous n'avez jamais utilisé d'outil de gestion. Vous pouvez le tester gratuitement pendant 14 jours, sans engagement, et découvrir nos [tarifs](/tarifs) à partir de 15 € par mois. C'est une façon concrète d'aborder l'échéance 2027 sans stress, en gardant la main sur vos chantiers.
+Vous pouvez tester notre [logiciel de devis et factures](/logiciel-devis-factures) gratuitement pendant 14 jours, sans carte bancaire, et découvrir nos [tarifs](/tarifs) à partir de 15 € HT par mois.
 
 L'objectif reste de vous faire gagner du temps administratif pour le réinvestir là où c'est utile : sur le terrain, auprès de vos clients.
 
@@ -144,11 +144,11 @@ Le portail public initialement prévu comme solution gratuite a été recentré 
 
 ### Suis-je concerné en micro-entreprise
 
-Oui. La micro-entreprise est pleinement concernée par la réforme. Vous devrez recevoir des factures électroniques dès le 1er septembre 2026 et émettre les vôtres au plus tard le 1er septembre 2027, même si vous êtes en franchise de TVA.
+Oui. La micro-entreprise est pleinement concernée par la réforme. Vous devez recevoir des factures électroniques depuis le 1er septembre 2026 et émettre les vôtres à partir du 1er septembre 2027, même en franchise de TVA. Le détail figure dans notre guide sur la [facture électronique auto-entrepreneur](/blog/facture-electronique-auto-entrepreneur).
 
 ### Un PDF envoyé par e-mail suffira-t-il
 
-Non. Un simple PDF n'est pas une facture électronique au sens de la réforme. La facture doit être structurée dans un format conforme (Factur-X, UBL ou CII) et transiter par une plateforme agréée. Votre logiciel se charge de produire ce format à votre place.
+Non. Un simple PDF n'est pas une facture électronique au sens de la réforme. La facture doit être structurée dans un format conforme (Factur-X, UBL ou CII) et transiter par une plateforme agréée. La plateforme agréée, ou le logiciel qui lui est raccordé, produit ce format.
 
 ### Quelle différence entre e-invoicing et e-reporting
 
