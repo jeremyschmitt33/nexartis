@@ -8,6 +8,7 @@
  * Server Component : lecture FS au build. Aucune dépendance client.
  */
 
+import { socialMeta } from '@/lib/seo'
 import fs from 'node:fs'
 import path from 'node:path'
 import Link from 'next/link'
@@ -16,18 +17,15 @@ import type { Metadata } from 'next'
 const SITE_URL = 'https://nexartis.fr'
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'blog')
 
+const PAGE_TITLE = "Blog Nexartis — Avis logiciels artisan BTP & guides"
+const PAGE_DESCRIPTION =
+  "Blog Nexartis : guides pour artisans du BTP (devis, facture, TVA, facture électronique) et avis sur Tolteck, Obat, Henrri, Batigest, Vertuoza."
+
 export const metadata: Metadata = {
-  title: 'Blog Nexartis — Avis logiciels artisan BTP & guides',
-  description:
-    'Comparatifs et avis sur les logiciels de devis-facture pour artisans : Tolteck, Henrri, Obat, Vertuoza, Batigest. Notre regard d’artisan-fondateur.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: '/blog' },
-  openGraph: {
-    title: 'Blog Nexartis — Avis logiciels artisan BTP & guides',
-    description:
-      'Comparatifs et avis sur les logiciels de devis-facture pour artisans : Tolteck, Henrri, Obat, Vertuoza, Batigest.',
-    type: 'website',
-    url: `${SITE_URL}/blog`,
-  },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/blog' }),
 }
 
 type ArticleSummary = {

@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel devis serrurier — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel devis serrurier : devis et factures en 2 minutes depuis le terrain, même en astreinte. TVA 10/20 % automatique, décennale. Essai 14 jours."
+
 export const metadata: Metadata = {
-  title: "Logiciel devis serrurier — Nexartis dès 15€/mois",
-  description:
-    "Devis et factures serrurerie en 2 minutes, depuis le terrain en astreinte. TVA 10/20% automatique, mention décennale, Factur-X. Essai 14 jours sans CB.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-devis-serrurier",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-devis-serrurier' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "🔐",
   h1: "Logiciel devis et factures pour serruriers",
   metaTitle: "Logiciel devis serrurier — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis et factures serrurerie en 2 minutes, depuis le terrain en astreinte. TVA 10/20% automatique, mention décennale, Factur-X. Essai 14 jours sans CB.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel devis serrurier",
 
   tvaNotes:

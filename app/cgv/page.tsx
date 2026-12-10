@@ -1,10 +1,14 @@
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+const PAGE_TITLE = "Conditions générales de vente — Nexartis"
+const PAGE_DESCRIPTION =
+  "Conditions générales de vente du logiciel Nexartis, service réservé aux professionnels : abonnement, prix, paiement, garanties, résiliation."
+
 export const metadata: Metadata = {
-  title: 'Conditions générales de vente — Nexartis',
-  description:
-    'Conditions générales de vente du logiciel Nexartis, service réservé aux professionnels : abonnement, prix, paiement, garanties, résiliation.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   robots: {
     index: true,
     follow: true,
@@ -12,6 +16,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/cgv',
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/cgv' }),
 }
 
 export default function CgvPage() {

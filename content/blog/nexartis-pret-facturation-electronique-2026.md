@@ -1,5 +1,6 @@
 ---
 title: "Nexartis prêt pour la facture électronique : Factur-X et plateforme agréée"
+seoTitle: "Nexartis prêt pour la facture électronique : Factur-X"
 description: "Annonce : Nexartis génère des factures Factur-X conformes et est raccordé à une plateforme agréée DGFiP, prêt pour la réforme côté artisans du bâtiment."
 slug: "nexartis-pret-facturation-electronique-2026"
 category: "Actualités"

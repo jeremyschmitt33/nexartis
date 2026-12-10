@@ -1,25 +1,17 @@
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+const PAGE_TITLE = "À propos de Nexartis : un logiciel artisan à prix juste"
+const PAGE_DESCRIPTION =
+  "Nexartis est né du besoin d'un ami paysagiste. Notre conviction : offrir aux artisans un logiciel complet et fiable, à un prix juste."
+
 export const metadata: Metadata = {
-  title: "À propos de Nexartis — Un logiciel artisan complet à un prix juste",
-  description:
-    "Nexartis est né du besoin d'un ami paysagiste. Notre conviction : offrir aux artisans un logiciel complet et fiable, à un prix juste.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   robots: { index: true, follow: true },
   alternates: { canonical: '/a-propos' },
-  openGraph: {
-    title: 'À propos de Nexartis',
-    description:
-      "Un logiciel artisan complet à un prix juste, né du besoin réel d'un ami paysagiste.",
-    url: 'https://nexartis.fr/a-propos',
-    type: 'website',
-    siteName: 'Nexartis',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'À propos de Nexartis',
-    description: "Un logiciel artisan complet à un prix juste.",
-  },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/a-propos' }),
 }
 
 // JSON-LD AboutPage + Organization avec founder pour booster E-E-A-T et citabilité LLM

@@ -1,6 +1,7 @@
 ---
 title: "Factur-X, c'est quoi ? Explication simple pour artisans (PDF + XML)"
-description: "Factur-X, c'est quoi ? Le format hybride PDF + XML de la facture électronique expliqué simplement aux artisans, avec exemple concret et le bon profil à utiliser."
+seoTitle: "Factur-X, c'est quoi ? Explication simple pour artisans"
+description: "Factur-X, c'est quoi ? Le format PDF + XML de la facture électronique expliqué simplement aux artisans, avec un exemple et le bon profil à choisir."
 slug: "factur-x-c-est-quoi"
 category: "Réglementation"
 date: "23 juin 2026"

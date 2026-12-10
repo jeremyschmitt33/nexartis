@@ -1,5 +1,6 @@
 ---
 title: "Facturation électronique 2026-2027 : ce qui change pour les artisans"
+seoTitle: "Facturation électronique artisan : calendrier 2026-2027"
 description: "Facturation électronique artisan : qui est concerné, à quelles dates, via quelle plateforme. Le calendrier officiel 2026-2027 expliqué simplement."
 slug: "facturation-electronique-artisan"
 category: "Réglementation"

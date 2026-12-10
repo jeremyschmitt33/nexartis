@@ -1,10 +1,14 @@
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+const PAGE_TITLE = "Mentions légales — Nexartis"
+const PAGE_DESCRIPTION =
+  "Mentions légales de nexartis.fr : éditeur du site, hébergement, nom commercial et logo, liens, données personnelles, cookies et contact."
+
 export const metadata: Metadata = {
-  title: 'Mentions légales — Nexartis',
-  description:
-    'Mentions légales du site nexartis.fr : éditeur, hébergeur, propriété intellectuelle.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   robots: {
     index: true,
     follow: true,
@@ -12,6 +16,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/mentions-legales',
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/mentions-legales' }),
 }
 
 export default function MentionsLegalesPage() {

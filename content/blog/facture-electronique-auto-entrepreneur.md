@@ -1,6 +1,6 @@
 ---
 title: "Facture électronique auto-entrepreneur : 2027 et report"
-description: "Facture électronique auto-entrepreneur : réception depuis 2026, émission en septembre 2027, e-reporting, sanctions, mention CIBS et point sur le report."
+description: "Facture électronique auto-entrepreneur : réception depuis 2026, émission en 2027, e-reporting, sanctions, mention CIBS et point sur le report."
 slug: "facture-electronique-auto-entrepreneur"
 category: "Réglementation"
 date: "10 décembre 2026"

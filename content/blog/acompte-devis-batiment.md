@@ -1,5 +1,6 @@
 ---
 title: "Acompte sur devis bâtiment : combien demander et comment le facturer"
+seoTitle: "Acompte devis bâtiment : combien demander, comment facturer"
 description: "Acompte devis bâtiment : quel pourcentage demander, comment rédiger une facture d'acompte conforme et appliquer la bonne TVA en 2026."
 slug: "acompte-devis-batiment"
 category: "Devis & facture"

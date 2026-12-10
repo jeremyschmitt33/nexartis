@@ -49,11 +49,13 @@ const splineMono = Spline_Sans_Mono({
   weight: ['400', '500', '600'],
 })
 
+const HOME_DESCRIPTION =
+  "Logiciel devis facture artisan : créez devis et factures en quelques clics. Planning et dictée vocale IA à 25 € HT/mois. Essai 14 jours sans CB."
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://nexartis.fr'),
   title: 'Logiciel devis facture artisan — Nexartis dès 15€/mois',
-  description:
-    'Créez devis et factures artisan en quelques clics. Planning et dictée vocale IA en option. Essai 14 jours sans carte bancaire. Dès 15€/mois.',
+  description: HOME_DESCRIPTION,
   keywords:
     'logiciel devis artisan, logiciel facture artisan, logiciel artisan, application artisan, gestion artisan, devis en ligne, facturation artisan',
   robots: {
@@ -64,8 +66,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Logiciel devis facture artisan — Nexartis dès 15€/mois',
-    description:
-      'Créez devis et factures artisan en quelques clics. Planning et dictée vocale IA en option. Essai 14 jours sans carte bancaire. Dès 15€/mois.',
+    description: HOME_DESCRIPTION,
     type: 'website',
     locale: 'fr_FR',
     siteName: 'Nexartis',
@@ -82,7 +83,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Logiciel devis facture artisan — Nexartis dès 15€/mois',
-    description: 'Devis et factures en quelques clics. Planning et IA vocale en option. Essai 14 jours sans CB.',
+    description: HOME_DESCRIPTION,
   },
   alternates: {
     canonical: '/',

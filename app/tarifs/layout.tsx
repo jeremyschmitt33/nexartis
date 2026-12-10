@@ -1,12 +1,17 @@
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from "next";
 
+const PAGE_TITLE = "Tarifs Nexartis : 15 € ou 25 € HT par mois, sans engagement"
+const PAGE_DESCRIPTION =
+  "Tarifs Nexartis : 15 € HT ou 25 € HT par mois, sans engagement ni surprise. Essai gratuit de 14 jours sans carte bancaire. Comparez les offres."
+
 export const metadata: Metadata = {
-  title: "Tarifs Nexartis : prix logiciel devis & facture artisan",
-  description:
-    "Le prix d'un logiciel de devis et facture pour artisan, sans surprise : 15 €/mois ou 25 €/mois, sans engagement. 14 jours d'essai gratuit, sans carte bancaire.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/tarifs",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/tarifs' }),
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

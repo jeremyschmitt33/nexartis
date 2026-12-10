@@ -1,6 +1,7 @@
 ---
 title: "Relance de facture impayée : méthode et modèles pour artisans"
-description: "Relance facture impayée : la méthode complète pour les artisans du BTP, avec délais légaux, pénalités, mise en demeure et modèles de courriers à copier."
+seoTitle: "Relance facture impayée : méthode et modèles pour artisans"
+description: "Relance facture impayée : méthode pour artisans du BTP, délais légaux, pénalités, mise en demeure et modèles de courriers à copier."
 slug: "relance-facture-impayee-artisan"
 category: "Gestion"
 date: "18 juin 2026"

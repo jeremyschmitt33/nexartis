@@ -1,14 +1,19 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import Link from "next/link";
 import LocalPageTemplate from "@/components/LocalPageTemplate";
 
+const PAGE_TITLE = "Logiciel artisan Marseille : devis et factures | Nexartis"
+const PAGE_DESCRIPTION =
+  "Logiciel artisan à Marseille pour le BTP d'Aix-Marseille-Provence : devis, factures et planning adaptés au climat méditerranéen. Dès 15 € HT/mois."
+
 export const metadata: Metadata = {
-  title: "Logiciel Artisan Marseille — Nexartis | Métropole Aix-Marseille | dès 15€/mois",
-  description:
-    "Nexartis pour les artisans BTP de Marseille et de la Métropole Aix-Marseille-Provence. Devis, factures, planning adaptés au climat méditerranéen. Dès 15€ HT/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: '/logiciel-artisan-marseille',
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-artisan-marseille' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   codePostal: "13",
   h1: "Logiciel artisan à Marseille — Nexartis, pensé pour le climat méditerranéen",
   metaTitle: "Logiciel Artisan Marseille — Nexartis | Métropole Aix-Marseille | dès 15€/mois",
-  metaDescription:
-    "Nexartis pour les artisans BTP de Marseille et de la Métropole Aix-Marseille-Provence. Devis, factures, planning adaptés au climat méditerranéen. Dès 15€ HT/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   specificite:
     "Nexartis accompagne les artisans du BTP de la Métropole Aix-Marseille-Provence, des 16 arrondissements de Marseille aux 92 communes alentour. Devis, factures et planning de chantier sont pensés pour les spécificités locales : opération Euroméditerranée, étés brûlants, Mistral hivernal, étanchéité de toits-terrasses, tuiles romaines, enduits à la chaux du centre historique et boom de la climatisation depuis les canicules.",
   temoignage: {

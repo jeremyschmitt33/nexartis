@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel devis couvreur — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel devis couvreur : devis et factures en 2 minutes, TVA 5,5 % isolation, mention décennale, Factur-X. Essai 14 jours sans CB, dès 15 €/mois."
+
 export const metadata: Metadata = {
-  title: "Logiciel devis couvreur — Nexartis dès 15€/mois",
-  description:
-    "Devis et factures couvreur en 2 minutes. TVA 5,5% isolation, mention décennale, Factur-X. Essai 14 jours sans CB. Dès 15€/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-devis-couvreur",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-devis-couvreur' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "🏠",
   h1: "Logiciel devis et factures pour couvreurs",
   metaTitle: "Logiciel devis couvreur — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis et factures couvreur en 2 minutes. TVA 5,5% isolation, mention décennale, Factur-X. Essai 14 jours sans CB. Dès 15€/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel devis couvreur",
 
   tvaNotes:

@@ -1,6 +1,6 @@
 ---
 title: "Obat avis 2026 : prix, limites, alternative honnête"
-description: "Obat en 2026 : nouvelle grille Pro/Croissance/Booster (25 à 109€/mois), limites réelles, et l'alternative tout-en-un à 25€/mois : Nexartis Complet, planning inclus."
+description: "Obat avis : nouvelle grille Pro, Croissance et Booster (25 à 109 €/mois), limites réelles et alternative à 25 €/mois planning inclus, Nexartis Complet."
 slug: "obat-avis"
 category: "Comparatifs concurrents"
 date: "9 juin 2026"

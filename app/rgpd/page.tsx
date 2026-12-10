@@ -1,10 +1,14 @@
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+const PAGE_TITLE = "Politique de confidentialité — Nexartis"
+const PAGE_DESCRIPTION =
+  "Politique de confidentialité Nexartis : données collectées, finalités, durée de conservation, destinataires, sécurité et vos droits RGPD."
+
 export const metadata: Metadata = {
-  title: 'Politique de confidentialité — Nexartis',
-  description:
-    'Politique de confidentialité Nexartis : données collectées, finalités, durée de conservation, vos droits RGPD.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   robots: {
     index: true,
     follow: true,
@@ -12,6 +16,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/rgpd',
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/rgpd' }),
 }
 
 export default function RgpdPage() {

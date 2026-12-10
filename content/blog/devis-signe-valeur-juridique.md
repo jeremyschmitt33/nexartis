@@ -1,6 +1,6 @@
 ---
 title: "Devis signé : quelle valeur juridique ?"
-description: "Devis signé valeur juridique : un devis signé vaut contrat et engage les deux parties. Rétractation, foire et salon, avenant, annulation, ce que dit la loi en 2026."
+description: "Devis signé valeur juridique : un devis signé vaut contrat et engage les deux parties. Rétractation, foire, avenant, annulation : ce que dit la loi."
 slug: "devis-signe-valeur-juridique"
 category: "Réglementation"
 date: "18 juin 2026"

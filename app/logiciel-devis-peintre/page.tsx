@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel devis peintre — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel devis peintre : devis peinture au m² en 2 minutes, TVA 5,5/10/20 % automatique, mention décennale, Factur-X. Essai 14 jours sans CB."
+
 export const metadata: Metadata = {
-  title: "Logiciel devis peintre — Nexartis dès 15€/mois",
-  description:
-    "Devis peinture au m² en 2 minutes. TVA 5,5/10/20% automatique, mention décennale, Factur-X. Essai 14 jours sans CB. Dès 15€/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-devis-peintre",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-devis-peintre' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "🎨",
   h1: "Logiciel devis et factures pour peintres en bâtiment",
   metaTitle: "Logiciel devis peintre — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis peinture au m² en 2 minutes. TVA 5,5/10/20% automatique, mention décennale, Factur-X. Essai 14 jours sans CB. Dès 15€/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel devis peintre",
 
   tvaNotes:

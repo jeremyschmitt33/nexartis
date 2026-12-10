@@ -27,6 +27,8 @@ import Link from 'next/link'
 
 export type BlogFrontmatter = {
   title: string
+  /** Title SEO (balise <title>) quand le H1 dépasse 60 caractères */
+  seoTitle?: string
   description?: string
   category?: string
   date: string // ISO ou "8 mars 2026"

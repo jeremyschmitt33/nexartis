@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel devis paysagiste — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel devis paysagiste : devis, factures et contrats d'entretien en 2 minutes. TVA, mention décennale, Factur-X. Essai 14 jours sans CB."
+
 export const metadata: Metadata = {
-  title: "Logiciel devis paysagiste — Nexartis dès 15€/mois",
-  description:
-    "Devis et contrats d'entretien paysagistes en 2 minutes. TVA, mention décennale, Factur-X. Essai 14 jours sans CB. Dès 15€/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-devis-paysagiste",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-devis-paysagiste' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "🌿",
   h1: "Logiciel devis et factures pour paysagistes",
   metaTitle: "Logiciel devis paysagiste — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis et contrats d'entretien paysagistes en 2 minutes. TVA, mention décennale, Factur-X. Essai 14 jours sans CB. Dès 15€/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel devis paysagiste",
 
   tvaNotes:

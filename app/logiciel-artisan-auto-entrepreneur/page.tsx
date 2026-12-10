@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel auto-entrepreneur bâtiment — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel auto-entrepreneur bâtiment : devis et factures avec mention 293 B CGI, suivi des seuils 37 500/85 000 €, décennale. Essai 14 jours."
+
 export const metadata: Metadata = {
-  title: "Logiciel auto-entrepreneur bâtiment — Nexartis dès 15€/mois",
-  description:
-    "Devis et factures auto-entrepreneur BTP. Mention 293 B CGI automatique, suivi des seuils 37 500/85 000€, décennale. Essai 14 jours sans CB.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-artisan-auto-entrepreneur",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-artisan-auto-entrepreneur' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "👷",
   h1: "Logiciel devis et factures pour auto-entrepreneurs du bâtiment",
   metaTitle: "Logiciel auto-entrepreneur bâtiment — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis et factures auto-entrepreneur BTP. Mention 293 B CGI automatique, suivi des seuils 37 500/85 000€, décennale. Essai 14 jours sans CB.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel auto-entrepreneur bâtiment",
 
   tvaNotes:

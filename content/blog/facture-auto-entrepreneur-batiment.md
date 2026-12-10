@@ -1,6 +1,7 @@
 ---
 title: "Facture auto-entrepreneur bâtiment : les mentions obligatoires 2026"
-description: "Toutes les mentions à faire figurer sur une facture auto-entrepreneur bâtiment en 2026 : franchise de TVA, assurance décennale, mention EI et sanctions."
+seoTitle: "Facture auto-entrepreneur bâtiment : mentions obligatoires"
+description: "Facture auto-entrepreneur bâtiment : toutes les mentions obligatoires, franchise de TVA, assurance décennale, mention EI et sanctions."
 slug: "facture-auto-entrepreneur-batiment"
 category: "Devis & facture"
 date: "18 juin 2026"

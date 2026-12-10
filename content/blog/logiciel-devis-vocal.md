@@ -1,6 +1,6 @@
 ---
 title: "Logiciel de devis vocal : dictez vos devis sur le chantier"
-description: "Le devis vocal par IA permet de dicter son chiffrage depuis le chantier. Chez Nexartis il est inclus à 25 €/mois, sans option payante. Comment ça marche."
+description: "Logiciel de devis vocal : dictez votre chiffrage depuis le chantier grâce à l'IA. Inclus chez Nexartis à 25 € HT/mois, sans option payante."
 slug: "logiciel-devis-vocal"
 category: "Fonctionnalités"
 date: "1er juillet 2026"

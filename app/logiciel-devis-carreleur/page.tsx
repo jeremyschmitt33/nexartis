@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel devis carreleur — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel devis carreleur : devis et factures en 2 minutes, TVA 5,5/10/20 % automatique, fourniture et pose séparées, décennale. Essai 14 jours."
+
 export const metadata: Metadata = {
-  title: "Logiciel devis carreleur — Nexartis dès 15€/mois",
-  description:
-    "Devis et factures carrelage en 2 minutes. TVA 5,5/10/20% automatique, fournitures et pose séparées, mention décennale. Essai 14 jours sans CB.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-devis-carreleur",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-devis-carreleur' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "🔲",
   h1: "Logiciel devis et factures pour carreleurs",
   metaTitle: "Logiciel devis carreleur — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis et factures carrelage en 2 minutes. TVA 5,5/10/20% automatique, fournitures et pose séparées, mention décennale. Essai 14 jours sans CB.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel devis carreleur",
 
   tvaNotes:

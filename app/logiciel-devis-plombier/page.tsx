@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel devis plombier — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel devis plombier : devis et factures plomberie en 2 minutes, TVA 5,5/10/20 % automatique, mention décennale. Essai 14 jours sans CB."
+
 export const metadata: Metadata = {
-  title: "Logiciel devis plombier — Nexartis dès 15€/mois",
-  description:
-    "Devis et factures plomberie en 2 minutes. TVA 5,5/10/20% automatique, mention décennale. Essai 14 jours sans CB. Dès 15€/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-devis-plombier",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-devis-plombier' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "🔧",
   h1: "Logiciel devis et factures pour plombiers",
   metaTitle: "Logiciel devis plombier — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis et factures plomberie en 2 minutes. TVA 5,5/10/20% automatique, mention décennale. Essai 14 jours sans CB. Dès 15€/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel devis plombier",
 
   tvaNotes:

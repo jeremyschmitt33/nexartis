@@ -1,5 +1,6 @@
 ---
 title: "Prix d'un logiciel de devis facture artisan : combien ça coûte en 2026"
+seoTitle: "Prix logiciel devis facture artisan : combien ça coûte ?"
 description: "Prix logiciel devis facture artisan en 2026 : du gratuit à 100 €/mois. Tableau des tarifs par logiciel, paliers détaillés et coût caché du gratuit."
 slug: "prix-logiciel-devis-facture-artisan"
 category: "Comparatifs"

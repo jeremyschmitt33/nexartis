@@ -1,13 +1,18 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import MetierPageTemplate from "@/components/MetierPageTemplate";
 
+const PAGE_TITLE = "Logiciel devis vitrier — Nexartis dès 15€/mois"
+const PAGE_DESCRIPTION =
+  "Logiciel devis vitrier : devis et factures en 2 minutes, TVA 5,5/10/20 % automatique, bris de glace assurance, mesures laser. Essai 14 jours."
+
 export const metadata: Metadata = {
-  title: "Logiciel devis vitrier — Nexartis dès 15€/mois",
-  description:
-    "Devis et factures vitrerie en 2 minutes. TVA 5,5/10/20% automatique, bris de glace assurance, mesures laser. Essai 14 jours sans CB. Dès 15€/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/logiciel-devis-vitrier",
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-devis-vitrier' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   icon: "🪟",
   h1: "Logiciel devis et factures pour vitriers",
   metaTitle: "Logiciel devis vitrier — Nexartis dès 15€/mois",
-  metaDescription:
-    "Devis et factures vitrerie en 2 minutes. TVA 5,5/10/20% automatique, bris de glace assurance, mesures laser. Essai 14 jours sans CB. Dès 15€/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   keywordPrincipal: "logiciel devis vitrier",
 
   tvaNotes:

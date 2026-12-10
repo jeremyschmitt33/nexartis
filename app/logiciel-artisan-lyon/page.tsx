@@ -1,14 +1,19 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import Link from "next/link";
 import LocalPageTemplate from "@/components/LocalPageTemplate";
 
+const PAGE_TITLE = "Logiciel artisan Lyon : devis et factures | Nexartis"
+const PAGE_DESCRIPTION =
+  "Logiciel artisan à Lyon pour le BTP de la Métropole : devis, factures et planning. Vieux Lyon, Confluence, Croix-Rousse. Dès 15 € HT/mois."
+
 export const metadata: Metadata = {
-  title: "Logiciel Artisan Lyon — Nexartis | Métropole de Lyon | dès 15€/mois",
-  description:
-    "Nexartis, le logiciel artisan pour les BTP de Lyon et de la Métropole. Devis, factures, planning de chantier. Vieux Lyon UNESCO, Confluence, Croix-Rousse. Dès 15€ HT/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: '/logiciel-artisan-lyon',
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-artisan-lyon' }),
 };
 
 const data = {
@@ -17,8 +22,7 @@ const data = {
   codePostal: "69",
   h1: "Logiciel artisan à Lyon — Nexartis, pour la Métropole",
   metaTitle: "Logiciel Artisan Lyon — Nexartis | Métropole de Lyon | dès 15€/mois",
-  metaDescription:
-    "Nexartis, le logiciel artisan pour les BTP de Lyon et de la Métropole. Devis, factures, planning de chantier. Vieux Lyon UNESCO, Confluence, Croix-Rousse. Dès 15€ HT/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   specificite:
     "Nexartis accompagne les artisans du BTP de la Métropole de Lyon avec un logiciel pensé pour leurs spécificités : ravalement façades en pierre de Lyon dans le Vieux Lyon classé UNESCO, immeubles canuts de la Croix-Rousse à plafonds hauts, chantiers BBC de l'éco-quartier Confluence, et pic de demande en pompes à chaleur après les canicules récurrentes. Devis, factures et planning de chantier pour plombiers, électriciens, maçons, ravaleurs et couvreurs lyonnais.",
   temoignage: {

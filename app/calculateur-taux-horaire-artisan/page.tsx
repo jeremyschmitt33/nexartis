@@ -1,21 +1,19 @@
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from "next";
 import Link from "next/link";
 import CalculateurClient from "./CalculateurClient";
 
+const PAGE_TITLE = "Calculateur de taux horaire artisan (gratuit) — Nexartis"
+const PAGE_DESCRIPTION =
+  "Calculateur de taux horaire artisan gratuit : coût de revient, taux de vente HT et prix à la journée en 1 minute, à partir de vos charges réelles."
+
 export const metadata: Metadata = {
-  title: "Calculateur de taux horaire artisan (gratuit) — Nexartis",
-  description:
-    "Calculez votre taux horaire d'artisan du bâtiment en 1 minute : coût de revient, taux de vente HT et prix à la journée. Outil gratuit basé sur vos charges réelles.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "/calculateur-taux-horaire-artisan",
   },
-  openGraph: {
-    title: "Calculateur de taux horaire artisan (gratuit)",
-    description:
-      "Trouvez votre taux horaire juste : coût de revient, taux de vente HT et prix à la journée, à partir de vos charges réelles.",
-    url: "/calculateur-taux-horaire-artisan",
-    type: "website",
-  },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/calculateur-taux-horaire-artisan' }),
 };
 
 const FAQ = [

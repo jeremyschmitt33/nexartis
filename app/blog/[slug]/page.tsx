@@ -17,6 +17,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { notFound } from 'next/navigation'
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 import BlogArticleLayout, {
   BlogFrontmatter,
@@ -57,22 +58,26 @@ export async function generateMetadata({
   const article = loadArticle(params.slug)
   if (!article) {
     return {
-      title: 'Article introuvable — Blog Nexartis',
+      title: 'Article introuvable | Blog Nexartis',
       description: "Cet article n'existe pas ou a été déplacé.",
     }
   }
   const fm = article.frontmatter
+  // Title SEO : `seoTitle` si présent, sinon le H1. Pas de suffixe de marque
+  // pour rester sous 60 caractères. og/twitter alignés sur ce title + la meta.
+  const title = fm.seoTitle || fm.title
+  const description = fm.description || ''
   return {
-    title: `${fm.title} — Blog Nexartis`,
-    description: fm.description,
+    title,
+    description,
     alternates: { canonical: `/blog/${params.slug}` },
-    openGraph: {
-      title: fm.title,
-      description: fm.description,
+    ...socialMeta({
+      title,
+      description,
+      path: `/blog/${params.slug}`,
       type: 'article',
-      url: `${SITE_URL}/blog/${params.slug}`,
-      images: fm.heroImage ? [{ url: fm.heroImage }] : undefined,
-    },
+      image: fm.heroImage,
+    }),
   }
 }
 

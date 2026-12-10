@@ -1,10 +1,14 @@
+import { socialMeta } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
+const PAGE_TITLE = "Politique cookies — Nexartis"
+const PAGE_DESCRIPTION =
+  "Politique cookies de Nexartis : ce qu'est un cookie, les cookies utilisés sur nexartis.fr, leur finalité, la durée de votre choix et comment les gérer."
+
 export const metadata: Metadata = {
-  title: 'Politique cookies — Nexartis',
-  description:
-    'Politique de cookies Nexartis : quels cookies, à quoi servent-ils, comment les gérer.',
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   robots: {
     index: true,
     follow: true,
@@ -12,6 +16,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/cookies',
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/cookies' }),
 }
 
 export default function CookiesPage() {

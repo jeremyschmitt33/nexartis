@@ -1,14 +1,19 @@
+import { socialMeta } from '@/lib/seo'
 import { Metadata } from "next";
 import Link from "next/link";
 import LocalPageTemplate from "@/components/LocalPageTemplate";
 
+const PAGE_TITLE = "Logiciel artisan Bordeaux : devis et factures | Nexartis"
+const PAGE_DESCRIPTION =
+  "Nexartis, le logiciel artisan créé à Bordeaux. Devis, factures, planning pour les artisans BTP de Gironde et de la Métropole. Dès 15€ HT/mois."
+
 export const metadata: Metadata = {
-  title: "Logiciel Artisan Bordeaux — Nexartis | Fait en Gironde | dès 15€/mois",
-  description:
-    "Nexartis, le logiciel artisan créé à Bordeaux. Devis, factures, planning pour les artisans BTP de Gironde et de la Métropole. Dès 15€ HT/mois.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
     canonical: '/logiciel-artisan-bordeaux',
   },
+  ...socialMeta({ title: PAGE_TITLE, description: PAGE_DESCRIPTION, path: '/logiciel-artisan-bordeaux' }),
 };
 
 const data = {
@@ -18,8 +23,7 @@ const data = {
   h1: "Logiciel artisan à Bordeaux — Nexartis, fait en Gironde",
   metaTitle:
     "Logiciel Artisan Bordeaux — Nexartis | Fait en Gironde | dès 15€/mois",
-  metaDescription:
-    "Nexartis, le logiciel artisan créé à Bordeaux. Devis, factures, planning pour les artisans BTP de Gironde et de la Métropole. Dès 15€ HT/mois.",
+  metaDescription: PAGE_DESCRIPTION,
   specificite:
     "Nexartis est né à Bordeaux, au cœur de la Gironde. Conçu pour les artisans du BTP de la Métropole, le logiciel gère les devis, factures et planning de chantier avec les spécificités locales : rénovation des échoppes bordelaises, chantiers en Secteur Sauvegardé UNESCO, et la forte demande en rénovation énergétique depuis 2020. Une réponse aux besoins quotidiens des plombiers, maçons, électriciens, charpentiers et couvreurs girondins.",
   temoignage: {
