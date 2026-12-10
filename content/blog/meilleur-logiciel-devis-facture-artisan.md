@@ -20,7 +20,7 @@ ogImage: ""
 
 Le **meilleur logiciel de devis facture artisan** dépend de votre profil : un artisan seul qui cherche le gratuit, une TPE qui veut un bon rapport qualité-prix, ou une PME du bâtiment avec plusieurs chantiers à piloter. Aucun outil n'est le meilleur pour tout le monde. Ce comparatif 2026 compare huit solutions françaises sur des critères vérifiables.
 
-Pour aller droit au but : Henrri et Tiime conviennent si vous voulez du gratuit assumé sans mobilité, Tolteck pour la rapidité de chiffrage sur le terrain, ArtisanSmart et ChantierFlow pour un outil mobile complet à bas prix, Obat pour les TPE qui veulent du suivi de chantier, Sage Batigest pour les PME structurées, et Nexartis pour le **meilleur rapport qualité-prix** (à partir de 15 €/mois, formule complète à 25 €, sans module payant en plus).
+Pour aller droit au but : Henrri et Tiime conviennent si vous voulez du gratuit assumé sans mobilité, Tolteck pour la rapidité de chiffrage sur le terrain, ArtisanSmart et ChantierFlow pour un outil mobile complet à bas prix, Obat pour les TPE qui veulent du suivi de chantier, Sage Batigest pour les PME structurées, et Nexartis, le logiciel que nous éditons, pour le **prix d'entrée le plus bas des offres payantes comparées** (à partir de 15 €/mois, formule complète à 25 €, sans module payant en plus).
 
 Nous avons vérifié les tarifs publics en juin 2026 et reconnu les vraies forces de chaque concurrent. Ce comparatif relève de la publicité comparative : objectif, factuel, sans dénigrement.
 
@@ -47,18 +47,18 @@ Nous nous appuyons sur les tarifs publics des éditeurs et sur des plateformes d
 
 ## Tableau de synthèse
 
-Le tableau ci-dessous résume les positions de chaque outil sur les critères principaux. Il vous donne une lecture rapide avant le détail par solution. La note sur 5 reflète notre appréciation globale du rapport fonctions-prix-conformité, à profil cible donné. Les prix sont des tarifs publics indicatifs HT relevés en juin 2026.
+Le tableau ci-dessous résume les positions de chaque outil sur les critères principaux. Il vous donne une lecture rapide avant le détail par solution. Les outils sont classés par prix d'entrée croissant. Les prix sont des tarifs publics indicatifs HT relevés en juin 2026. Nexartis étant notre propre logiciel, sa ligne est signalée.
 
-| Logiciel | Prix d'entrée (indicatif HT) | App mobile | Signature électronique | Suivi chantier | Conforme e-facture 2026 | Note | Pour qui |
-|---|---|---|---|---|---|---|---|
-| **Henrri** | Gratuit (offre Pro) | Non | Non | Limité | Oui (via plateforme agréée Pennylane) | 3,5/5 | Artisan seul, budget zéro |
-| **Tiime** | Gratuit (offre de base) | Oui | Non | Non | À confirmer | 3,5/5 | Micro-entrepreneur, facturation simple |
-| **Tolteck** | À partir de 19 €/mois (annuel) | Oui | Non (non native) | Basique | Oui (Factur-X annoncé) | 4/5 | Chiffrage rapide terrain |
-| **ChantierFlow** | À partir de 22,50 €/mois | Oui | Oui | Oui | Oui (native) | 4/5 | TPE mobile tout inclus |
-| **ArtisanSmart** | À partir de 29 €/mois | Oui | Oui | Oui | Oui (Factur-X natif) | 4/5 | Chiffrage automatique mobile |
-| **Obat** | À partir de 25 €/mois | Oui | Oui | Oui | Oui | 4/5 | TPE bâtiment |
-| **Sage Batigest** | À partir de 31 €/mois | Oui | Oui | Avancé | Oui | 4/5 | PME structurées |
-| **Nexartis** | À partir de 15 €/mois | Oui | Oui | Oui | Oui | 4,5/5 | Meilleur rapport qualité-prix |
+| Logiciel | Prix d'entrée (indicatif HT) | App mobile | Signature électronique | Suivi chantier | Conforme e-facture 2026 | Pour qui |
+|---|---|---|---|---|---|---|
+| **Henrri** | Gratuit (offre Pro) | Non | Non | Limité | Oui (via plateforme agréée Pennylane) | Artisan seul, budget zéro |
+| **Tiime** | Gratuit (offre de base) | Oui | Non | Non | À confirmer | Micro-entrepreneur, facturation simple |
+| **Nexartis** [[Notre logiciel]] | À partir de 15 €/mois | Oui | Oui | Oui (offre Complet, 25 €/mois) | Oui | Artisan et TPE, budget maîtrisé |
+| **Tolteck** | À partir de 19 €/mois (annuel) | Oui | Non (non native) | Basique | Oui (Factur-X annoncé) | Chiffrage rapide terrain |
+| **ChantierFlow** | À partir de 22,50 €/mois | Oui | Oui | Oui | Oui (native) | TPE mobile tout inclus |
+| **Obat** | À partir de 25 €/mois | Oui | Oui | Oui | Oui | TPE bâtiment |
+| **ArtisanSmart** | À partir de 29 €/mois | Oui | Oui | Oui | Oui (Factur-X natif) | Chiffrage automatique mobile |
+| **Sage Batigest** | À partir de 31 €/mois | Oui | Oui | Avancé | Oui | PME structurées |
 
 Un point d'honnêteté : Tolteck ne propose pas de signature électronique native sur ses offres standard en juin 2026, vos clients doivent imprimer, signer puis renvoyer le devis. C'est un critère à vérifier si la signature à distance compte pour vous.
 
@@ -72,7 +72,7 @@ Avant le détail, voici une lecture rapide par usage. Elle vous oriente vers deu
 | Le chiffrage rapide | Tolteck | Création de devis chiffré en quelques minutes |
 | Le suivi de chantier TPE | Obat | Bibliothèque d'ouvrages fournie et fonctions de suivi |
 | La PME structurée | Sage Batigest | Multi-chantiers, intégration comptable, écosystème mature |
-| Le rapport qualité-prix | Nexartis | Mobile et signature dès 15 €/mois, formule complète à 25 €, sans module payant en plus |
+| Le petit budget avec mobile et signature | Nexartis (notre logiciel) | Mobile et signature dès 15 €/mois, formule complète à 25 €, sans module payant en plus |
 
 ## Henrri : le gratuit assumé
 
@@ -144,11 +144,11 @@ Sa **limite** est une prise en main plus exigeante et un coût qui peut être é
 
 Sage Batigest est pertinent pour la PME du bâtiment qui a besoin d'un outil robuste et complet. Notre analyse complète est dans notre [batigest-avis](/blog/batigest-avis).
 
-## Nexartis : le meilleur rapport qualité-prix
+## Nexartis : notre logiciel, dès 15 €/mois
 
-Nexartis est un logiciel français de devis, factures, planning et suivi de chantier, fondé par Jérémy Schmitt à l'écoute des artisans du BTP. Son positionnement est clair : réunir l'essentiel du métier dans un outil simple, à un prix bas, sans options cachées.
+Nexartis est le logiciel que nous éditons : nous l'avons décrit avec la même grille que les autres outils. C'est un logiciel français de devis, factures, planning et suivi de chantier, fondé par Jérémy Schmitt à l'écoute des artisans du BTP. Son positionnement est clair : réunir l'essentiel du métier dans un outil simple, à un prix bas, sans options cachées.
 
-Sa **force** est le rapport qualité-prix : à partir de 15 €/mois pour l'offre Essentiel et 25 €/mois pour l'offre Complet, vous disposez des devis, factures, relances automatiques, signature électronique et application mobile, **tout inclus**. L'essai gratuit dure 14 jours sans engagement, ce qui permet de tester sur de vrais chantiers.
+Sa **force** est le prix : à partir de 15 €/mois pour l'offre Essentiel et 25 €/mois pour l'offre Complet, vous disposez des devis, factures, relances automatiques, signature électronique et application mobile, **tout inclus**. L'essai gratuit dure 14 jours sans engagement, ce qui permet de tester sur de vrais chantiers.
 
 Sa **limite**, en toute honnêteté, est sa jeunesse face à des acteurs très installés : l'écosystème de modules tiers est moins large que celui de Sage, et la bibliothèque d'ouvrages reste moins étoffée que celle d'Obat. Pour une PME industrielle très complexe, un ERP lourd reste parfois plus adapté.
 
@@ -187,7 +187,7 @@ Testez toujours avant de payer : la plupart des outils proposent un essai gratui
 
 ### Quel est le meilleur logiciel de devis facture artisan en 2026 ?
 
-Il n'existe pas un seul meilleur logiciel de devis facture artisan : tout dépend de votre profil. Henrri et Tiime conviennent au gratuit, Tolteck au chiffrage rapide, Obat et Sage aux structures plus larges. Nexartis offre le meilleur rapport qualité-prix avec un outil complet et mobile à partir de 15 €/mois.
+Il n'existe pas un seul meilleur logiciel de devis facture artisan : tout dépend de votre profil. Henrri et Tiime conviennent au gratuit, Tolteck au chiffrage rapide, Obat et Sage aux structures plus larges. Nexartis, que nous éditons, propose un outil mobile avec signature électronique à partir de 15 €/mois, le prix d'entrée le plus bas des offres payantes comparées ici.
 
 ### Existe-t-il un logiciel de devis facture vraiment gratuit ?
 

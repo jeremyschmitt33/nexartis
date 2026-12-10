@@ -220,6 +220,29 @@ export default function ArticleMarkdown({
         .article-prose tbody tr:nth-child(even):hover {
           background: #fef0e3;
         }
+        /* Ligne signalée (Nexartis, notre logiciel) : repère discret */
+        .article-prose tbody tr.row-highlight {
+          background: #fff8f1;
+        }
+        .article-prose tbody tr.row-highlight:hover {
+          background: #fef0e3;
+        }
+        .article-prose tbody tr.row-highlight td:first-child {
+          box-shadow: inset 3px 0 0 #e87a2a;
+        }
+        .article-prose .row-badge {
+          display: block;
+          width: fit-content;
+          margin-top: 4px;
+          padding: 1px 7px;
+          border: 1px solid #f3c9a6;
+          border-radius: 6px;
+          background: #fff;
+          color: #9a3d00;
+          font-size: 0.7rem;
+          font-weight: 600;
+          line-height: 1.4;
+        }
 
         /* ───── Code ───── */
         .article-prose code {

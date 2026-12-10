@@ -303,8 +303,19 @@ function mdToHtml(md: string): string {
       headers.forEach((h) => (t += `<th>${inline(h)}</th>`))
       t += '</tr></thead><tbody>'
       rows.forEach((r) => {
-        t += '<tr>'
-        r.forEach((c) => (t += `<td>${inline(c)}</td>`))
+        // Mise en avant de la ligne Nexartis dans les tableaux comparatifs :
+        // première cellule = "Nexartis" (gras ou non) → classe row-highlight.
+        // Un badge optionnel s'écrit [[Texte du badge]] dans la cellule.
+        const first = (r[0] || '').replace(/\[\[[^\]]+\]\]/g, '').replace(/\*/g, '').trim()
+        const highlight = first.toLowerCase() === 'nexartis'
+        t += highlight ? '<tr class="row-highlight">' : '<tr>'
+        r.forEach(
+          (c) =>
+            (t += `<td>${inline(c).replace(
+              /\[\[([^\]]+)\]\]/g,
+              '<span class="row-badge">$1</span>'
+            )}</td>`)
+        )
         t += '</tr>'
       })
       t += '</tbody></table></div>'
